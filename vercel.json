@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/rpc.js": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "api/drive-upload.js": {
+      "maxDuration": 60,
+      "memory": 512
+    },
+    "api/health.js": {
+      "maxDuration": 30,
+      "memory": 256
+    },
+    "api/cron/*.js": {
+      "maxDuration": 60,
+      "memory": 512
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/pending-reminder",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/cron/approved-summary",
+      "schedule": "0 9 * * *"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // การอ่าน/เขียนทั้งหมดทำผ่าน Vercel Serverless API (Firebase Admin SDK)
+    // จึงปิดการเข้าถึงโดยตรงจากฝั่ง Client เพื่อความปลอดภัยของข้อมูลบัญชีและคำขอ
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
