@@ -16,6 +16,7 @@ module.exports = async function handler(req, res) {
 
   const status = {
     ok: true,
+    buildTag: 'pdf-xlsx-fix-v2',
     timestamp: new Date().toISOString(),
     firebase: { connected: false },
     googleDrive: { connected: false, docFolderId: CONFIG.DOC_FOLDER_ID },
