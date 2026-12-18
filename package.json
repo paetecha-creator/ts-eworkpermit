@@ -1,0 +1,23 @@
+{
+  "name": "e-permit-vercel-firebase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ระบบขออนุญาตเข้าทำงานในพื้นที่บริษัท (e-Work Permit) สำหรับ Vercel + Firebase Firestore + Google Drive",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "node scripts/local-server.js",
+    "get-google-token": "node scripts/get-google-refresh-token.js",
+    "migrate:sheets": "node scripts/migrate-from-sheets.js",
+    "migrate:json": "node scripts/import-seed-json.js",
+    "verify": "node scripts/verify-build.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "firebase-admin": "^13.0.2",
+    "googleapis": "^144.0.0",
+    "nodemailer": "^6.10.0"
+  }
+}

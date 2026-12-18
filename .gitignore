@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel/
+seed-data.json
+serviceAccountKey.json
+firebase-service-account.json
+google-service-account.json
+*.log
+.DS_Store
+Thumbs.db
