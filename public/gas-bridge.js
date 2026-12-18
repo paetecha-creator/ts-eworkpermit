@@ -8,29 +8,58 @@
 
   const MAX_SAFE_RPC_BYTES = 3_200_000; // เผื่อระยะปลอดภัยจาก 4.5 MB limit ของ Vercel
   const DIRECT_UPLOAD_THRESHOLD = 2_400_000; // ~1.8 MB binary (~2.4 MB base64)
+  let activeRpcCount = 0;
+  let progressDelayTimer = null;
+
+  function beginRpcProgress() {
+    activeRpcCount++;
+    if (activeRpcCount === 1) {
+      clearTimeout(progressDelayTimer);
+      progressDelayTimer = setTimeout(() => {
+        if (activeRpcCount > 0 && window.__appRouteProgress && window.__appRouteProgress.start) {
+          window.__appRouteProgress.start();
+        }
+      }, 140);
+    }
+  }
+
+  function endRpcProgress() {
+    activeRpcCount = Math.max(0, activeRpcCount - 1);
+    if (activeRpcCount === 0) {
+      clearTimeout(progressDelayTimer);
+      if (window.__appRouteProgress && window.__appRouteProgress.done) {
+        window.__appRouteProgress.done();
+      }
+    }
+  }
 
   async function callRpc(method, args) {
-    const res = await fetch('/api/rpc', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ method, args })
-    });
+    beginRpcProgress();
+    try {
+      const res = await fetch('/api/rpc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ method, args })
+      });
 
-    const contentType = res.headers.get('content-type') || '';
-    if (!contentType.includes('application/json')) {
-      const text = await res.text();
-      throw new Error(
-        res.status === 413
-          ? 'ขนาดไฟล์ที่ส่งมีขนาดใหญ่เกินกำหนด กรุณาลองอัปโหลดทีละไฟล์'
-          : `เซิร์ฟเวอร์ตอบกลับผิดพลาด (HTTP ${res.status}): ${text.slice(0, 180)}`
-      );
-    }
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        const text = await res.text();
+        throw new Error(
+          res.status === 413
+            ? 'ขนาดไฟล์ที่ส่งมีขนาดใหญ่เกินกำหนด กรุณาลองอัปโหลดทีละไฟล์'
+            : `เซิร์ฟเวอร์ตอบกลับผิดพลาด (HTTP ${res.status}): ${text.slice(0, 180)}`
+        );
+      }
 
-    const json = await res.json();
-    if (!res.ok || !json || json.ok === false) {
-      throw new Error((json && json.error) || `เกิดข้อผิดพลาดจากเซิร์ฟเวอร์ (HTTP ${res.status})`);
+      const json = await res.json();
+      if (!res.ok || !json || json.ok === false) {
+        throw new Error((json && json.error) || `เกิดข้อผิดพลาดจากเซิร์ฟเวอร์ (HTTP ${res.status})`);
+      }
+      return json.data;
+    } finally {
+      endRpcProgress();
     }
-    return json.data;
   }
 
   function base64ToBlob(base64, mimeType) {
