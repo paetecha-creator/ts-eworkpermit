@@ -2882,16 +2882,16 @@
     border-color: #0284c7;
   }
 
-  html[data-theme="light"] button:not(.primary):not(.btn-primary):not(.btn-theme-mode):not(.btn-modal-confirm):not([style*="linear-gradient"]):not([style*="background:#059669"]):not([style*="background: #059669"]):not([style*="background:#ea580c"]):not([style*="background: #ea580c"]):not([style*="background:#dc2626"]):not([style*="background: #dc2626"]):not([style*="background:#ef4444"]):not([style*="background: #ef4444"]):not([style*="background:#0284c7"]):not([style*="background: #0284c7"]):not([style*="background:#10b981"]):not([style*="background: #10b981"]):not([style*="background:#475569"]):not([style*="background: #475569"]),
-  html[data-theme="light"] .btn:not(.btn-primary):not([style*="linear-gradient"]) {
+  html[data-theme="light"] button:not(.primary):not(.btn-primary):not(.btn-theme-mode):not(.btn-modal-confirm):not(.top-tab-btn):not(.pg-btn):not([style*="linear-gradient"]):not([style*="background:#059669"]):not([style*="background: #059669"]):not([style*="background:#ea580c"]):not([style*="background: #ea580c"]):not([style*="background:#dc2626"]):not([style*="background: #dc2626"]):not([style*="background:#ef4444"]):not([style*="background: #ef4444"]):not([style*="background:#0284c7"]):not([style*="background: #0284c7"]):not([style*="background:#10b981"]):not([style*="background: #10b981"]):not([style*="background:#475569"]):not([style*="background: #475569"]),
+  html[data-theme="light"] .btn:not(.btn-primary):not(.top-tab-btn):not(.pg-btn):not([style*="linear-gradient"]) {
     background: rgba(255, 255, 255, 0.92);
     border-color: rgba(148, 163, 184, 0.48);
     color: #1e293b;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
 
-  html[data-theme="light"] button:not(.primary):not(.btn-primary):not(.btn-theme-mode):not(.btn-modal-confirm):not([style*="linear-gradient"]):not([style*="background:#059669"]):not([style*="background: #059669"]):not([style*="background:#ea580c"]):not([style*="background: #ea580c"]):not([style*="background:#dc2626"]):not([style*="background: #dc2626"]):not([style*="background:#ef4444"]):not([style*="background: #ef4444"]):not([style*="background:#0284c7"]):not([style*="background: #0284c7"]):not([style*="background:#10b981"]):not([style*="background: #10b981"]):not([style*="background:#475569"]):not([style*="background: #475569"]):hover,
-  html[data-theme="light"] .btn:not(.btn-primary):not([style*="linear-gradient"]):hover {
+  html[data-theme="light"] button:not(.primary):not(.btn-primary):not(.btn-theme-mode):not(.btn-modal-confirm):not(.top-tab-btn):not(.pg-btn):not([style*="linear-gradient"]):not([style*="background:#059669"]):not([style*="background: #059669"]):not([style*="background:#ea580c"]):not([style*="background: #ea580c"]):not([style*="background:#dc2626"]):not([style*="background: #dc2626"]):not([style*="background:#ef4444"]):not([style*="background: #ef4444"]):not([style*="background:#0284c7"]):not([style*="background: #0284c7"]):not([style*="background:#10b981"]):not([style*="background: #10b981"]):not([style*="background:#475569"]):not([style*="background: #475569"]):hover,
+  html[data-theme="light"] .btn:not(.btn-primary):not(.top-tab-btn):not(.pg-btn):not([style*="linear-gradient"]):hover {
     background: #ffffff;
     border-color: #0284c7;
     color: #0284c7;
@@ -4239,71 +4239,212 @@
   }
 
   .top-tab-btn.active {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #0284c7 0%, #3b82f6 52%, #7c3aed 100%);
-    border: 1px solid rgba(186, 230, 253, 0.72);
-    color: #ffffff;
+    transform: translateY(-3px) scale(1.03);
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #6d28d9 100%) !important;
+    border: 1.5px solid rgba(186, 230, 253, 0.85) !important;
+    color: #ffffff !important;
     font-weight: 700;
     box-shadow:
-      0 12px 26px -5px rgba(37, 99, 235, 0.58),
-      0 0 22px rgba(56, 189, 248, 0.42),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
-      inset 0 -2px 4px rgba(15, 23, 42, 0.28);
+      0 14px 28px -6px rgba(37, 99, 235, 0.62),
+      0 0 22px rgba(56, 189, 248, 0.45),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+      inset 0 -2px 4px rgba(15, 23, 42, 0.3) !important;
+  }
+
+  .top-tab-btn .top-tab-num {
+    width: 24px;
+    height: 24px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+    transition: all 0.2s ease;
   }
 
   .top-tab-btn.active .top-tab-num {
-    background: rgba(255, 255, 255, 0.24);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background: #ffffff !important;
+    border: 1.5px solid #ffffff !important;
+    color: #0369a1 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
   }
 
   html[data-theme="light"] .top-tab-btn {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%);
-    border: 1px solid rgba(148, 163, 184, 0.34);
-    color: #1e293b;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f7ff 100%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.38) !important;
+    color: #334155 !important;
     box-shadow:
-      0 6px 14px -5px rgba(15, 23, 42, 0.14),
-      0 2px 4px rgba(14, 165, 233, 0.08),
+      0 5px 12px -5px rgba(15, 23, 42, 0.12),
+      0 2px 4px rgba(14, 165, 233, 0.06),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-      inset 0 -2px 0 rgba(148, 163, 184, 0.16);
+      inset 0 -2px 0 rgba(148, 163, 184, 0.14) !important;
   }
 
   html[data-theme="light"] .top-tab-btn:hover {
     transform: translateY(-3px);
-    background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
-    border-color: rgba(2, 132, 199, 0.58);
-    color: #0369a1;
+    background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%) !important;
+    border-color: rgba(2, 132, 199, 0.65) !important;
+    color: #0369a1 !important;
     box-shadow:
       0 12px 24px -6px rgba(2, 132, 199, 0.28),
       0 4px 10px rgba(15, 23, 42, 0.06),
-      inset 0 1.5px 0 #ffffff;
+      inset 0 1.5px 0 #ffffff !important;
   }
 
-  html[data-theme="light"] .top-tab-btn.active {
-    transform: translateY(-2.5px);
-    background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #6366f1 100%);
-    border-color: rgba(56, 189, 248, 0.85);
-    color: #ffffff;
+  html[data-theme="light"] .top-tab-btn.active,
+  html[data-theme="light"] .top-tab-btn.active:hover {
+    transform: translateY(-3px) scale(1.03);
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 52%, #4f46e5 100%) !important;
+    border: 1.5px solid #38bdf8 !important;
+    color: #ffffff !important;
     font-weight: 700;
     box-shadow:
-      0 12px 26px -5px rgba(37, 99, 235, 0.5),
-      0 4px 12px rgba(2, 132, 199, 0.32),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
-      inset 0 -2px 4px rgba(30, 58, 138, 0.28);
+      0 14px 28px -6px rgba(37, 99, 235, 0.55),
+      0 4px 14px rgba(2, 132, 199, 0.35),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+      inset 0 -2px 4px rgba(30, 58, 138, 0.3) !important;
   }
 
-  html[data-theme="light"] .top-tab-num {
-    background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
-    color: #334155;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  html[data-theme="light"] .top-tab-btn .top-tab-num {
+    background: #e0f2fe !important;
+    border: 1px solid #bae6fd !important;
+    color: #0369a1 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   html[data-theme="light"] .top-tab-btn.active .top-tab-num {
-    background: rgba(255, 255, 255, 0.24);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: #ffffff !important;
+    border: 1.5px solid #ffffff !important;
+    color: #1d4ed8 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22) !important;
+  }
+
+  /* 6. Universal Table Pagination Bar */
+  .app-pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.84rem;
+  }
+
+  html[data-theme="light"] .app-pagination-bar {
+    background: rgba(248, 250, 252, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+
+  .pg-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  html[data-theme="light"] .pg-left {
+    color: #334155;
+  }
+
+  .pg-size-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  html[data-theme="light"] .pg-size-wrap {
+    color: #475569;
+  }
+
+  .pg-size-select {
+    width: auto !important;
+    min-width: 72px;
+    padding: 4px 8px !important;
+    border-radius: 8px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+  }
+
+  .pg-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .pg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e2e8f0;
+    font-size: 0.83rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .pg-btn:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.65);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .pg-btn.active {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 60%, #4f46e5 100%);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.5);
+  }
+
+  .pg-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  html[data-theme="light"] .pg-btn {
+    background: #ffffff;
+    border-color: rgba(148, 163, 184, 0.42);
+    color: #1e293b;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+  }
+
+  html[data-theme="light"] .pg-btn:hover:not(:disabled) {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    color: #0369a1;
+  }
+
+  html[data-theme="light"] .pg-btn.active {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 60%, #4f46e5 100%);
+    border-color: #0284c7;
+    color: #ffffff;
+    box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.42);
+  }
+
+  .pg-ellipsis {
+    padding: 0 4px;
+    color: #94a3b8;
+    font-weight: 700;
+    user-select: none;
   }
 
   /* 5. Centered Circular Company-Logo Wait Countdown Loader */
@@ -9280,6 +9421,137 @@ function loadRequestsData(force) {
     .getRequestsList(activeUser, userRole, includeAll);
 }
 
+/* ----- ตัวจัดการแบ่งหน้าตาราง (Universal Table Pagination) ----- */
+window.AppPaginator = (function () {
+  const states = new Map();
+
+  function buildPageList(current, total) {
+    if (total <= 7) {
+      const arr = [];
+      for (let i = 1; i <= total; i++) arr.push(i);
+      return arr;
+    }
+    const pages = [1];
+    if (current > 3) pages.push('...');
+    const start = Math.max(2, current - 1);
+    const end = Math.min(total - 1, current + 1);
+    for (let i = start; i <= end; i++) pages.push(i);
+    if (current < total - 2) pages.push('...');
+    pages.push(total);
+    return pages;
+  }
+
+  function getOrCreateBar(key, containerEl) {
+    if (!containerEl || !containerEl.parentNode) return null;
+    const barId = 'pgBar_' + key;
+    let bar = document.getElementById(barId);
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = barId;
+      bar.className = 'app-pagination-bar';
+      containerEl.parentNode.insertBefore(bar, containerEl.nextSibling);
+    }
+    return bar;
+  }
+
+  function renderCurrentPage(key, shouldScroll) {
+    const st = states.get(key);
+    if (!st) return;
+    const total = st.items.length;
+    const bar = getOrCreateBar(key, st.containerEl);
+
+    if (total === 0) {
+      if (bar) bar.style.display = 'none';
+      st.renderSlice([], 0);
+      return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(total / st.pageSize));
+    if (st.page > totalPages) st.page = totalPages;
+    if (st.page < 1) st.page = 1;
+
+    const startIndex = (st.page - 1) * st.pageSize;
+    const endIndex = Math.min(total, startIndex + st.pageSize);
+    const slice = st.items.slice(startIndex, endIndex);
+
+    st.renderSlice(slice, startIndex);
+
+    if (bar) {
+      bar.style.display = 'flex';
+      const pageList = buildPageList(st.page, totalPages);
+      const sizeOptions = [10, 15, 25, 50, 100];
+      if (!sizeOptions.includes(st.pageSize)) sizeOptions.push(st.pageSize);
+      sizeOptions.sort((a, b) => a - b);
+
+      let controlsHtml = '';
+      controlsHtml += `<button type="button" class="pg-btn" ${st.page <= 1 ? 'disabled' : ''} onclick="AppPaginator.go('${key}', ${st.page - 1})" title="หน้าก่อนหน้า">‹ ก่อนหน้า</button>`;
+      pageList.forEach(p => {
+        if (p === '...') {
+          controlsHtml += `<span class="pg-ellipsis">…</span>`;
+        } else {
+          controlsHtml += `<button type="button" class="pg-btn ${p === st.page ? 'active' : ''}" onclick="AppPaginator.go('${key}', ${p})">${p}</button>`;
+        }
+      });
+      controlsHtml += `<button type="button" class="pg-btn" ${st.page >= totalPages ? 'disabled' : ''} onclick="AppPaginator.go('${key}', ${st.page + 1})" title="หน้าถัดไป">ถัดไป ›</button>`;
+
+      bar.innerHTML =
+        `<div class="pg-left">` +
+          `<span>แสดง <b>${startIndex + 1}–${endIndex}</b> จากทั้งหมด <b>${total}</b> ${esc(st.itemUnit || 'รายการ')} (หน้า ${st.page}/${totalPages})</span>` +
+          `<label class="pg-size-wrap">แถว/หน้า:` +
+            `<select class="pg-size-select" onchange="AppPaginator.setSize('${key}', this.value)">` +
+              sizeOptions.map(s => `<option value="${s}" ${s === st.pageSize ? 'selected' : ''}>${s}</option>`).join('') +
+            `</select>` +
+          `</label>` +
+        `</div>` +
+        `<div class="pg-controls">${controlsHtml}</div>`;
+    }
+
+    if (shouldScroll && st.containerEl) {
+      try {
+        const rect = st.containerEl.getBoundingClientRect();
+        if (rect.top < 120) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 150), behavior: 'smooth' });
+        }
+      } catch (_e) {}
+    }
+  }
+
+  return {
+    paginate: function (key, items, opts) {
+      const prev = states.get(key);
+      const cfg = opts || {};
+      const pageSize = prev ? prev.pageSize : (cfg.defaultSize || 10);
+      const page = (cfg.resetPage === false && prev) ? prev.page : 1;
+      states.set(key, {
+        page: page,
+        pageSize: pageSize,
+        items: Array.isArray(items) ? items : [],
+        containerEl: cfg.containerEl || null,
+        itemUnit: cfg.itemUnit || 'รายการ',
+        renderSlice: cfg.renderSlice
+      });
+      renderCurrentPage(key, false);
+    },
+    go: function (key, pageNum) {
+      const st = states.get(key);
+      if (!st) return;
+      st.page = parseInt(pageNum, 10) || 1;
+      renderCurrentPage(key, true);
+    },
+    setSize: function (key, sizeVal) {
+      const st = states.get(key);
+      if (!st) return;
+      st.pageSize = Math.max(5, parseInt(sizeVal, 10) || 10);
+      st.page = 1;
+      renderCurrentPage(key, true);
+    },
+    clear: function (key) {
+      const bar = document.getElementById('pgBar_' + key);
+      if (bar) bar.style.display = 'none';
+    }
+  };
+})();
+
 function renderTable(res) {
   stopWaitCountdown('requestsList');
   $('tableLoading').hidden = true;
@@ -9373,6 +9645,7 @@ function applySearchFilter() {
 
   if (rows.length === 0) {
     $('reqTbody').innerHTML = `<tr><td colspan="${visibleIndices.length + 1}" style="text-align:center;padding:28px;color:var(--muted)">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>`;
+    AppPaginator.clear('statusRequests');
     return;
   }
 
@@ -9389,72 +9662,80 @@ function applySearchFilter() {
       .replace(/\s+(?=\d+\.\s)/g, '<br>');
   };
 
-  $('reqTbody').innerHTML = rows.map(r => {
-    const ref = r[1] || '';
-    let statusVal = r[statusIdx] || 'รอตรวจสอบ';
-    if (statusVal === 'อนุญาตเข้าทำงาน') statusVal = 'อนุมัติเข้าทำงาน';
-    const noteVal = r[noteIdx] || '';
-    let actionBtn = '';
+  AppPaginator.paginate('statusRequests', rows, {
+    containerEl: $('tableContainer'),
+    defaultSize: 10,
+    itemUnit: 'รายการ',
+    resetPage: true,
+    renderSlice: (pageRows) => {
+      $('reqTbody').innerHTML = pageRows.map(r => {
+        const ref = r[1] || '';
+        let statusVal = r[statusIdx] || 'รอตรวจสอบ';
+        if (statusVal === 'อนุญาตเข้าทำงาน') statusVal = 'อนุมัติเข้าทำงาน';
+        const noteVal = r[noteIdx] || '';
+        let actionBtn = '';
 
-    const isPermitted = statusVal === 'อนุญาตเข้าทำงาน' || statusVal === 'อนุมัติเข้าทำงาน';
-    const isClosed = statusVal === 'ปิดงาน';
-    const isReqDoc = statusVal === 'ขอเอกสารเพิ่มเติม';
-    const isRejected = statusVal === 'ไม่อนุมัติ';
+        const isPermitted = statusVal === 'อนุญาตเข้าทำงาน' || statusVal === 'อนุมัติเข้าทำงาน';
+        const isClosed = statusVal === 'ปิดงาน';
+        const isReqDoc = statusVal === 'ขอเอกสารเพิ่มเติม';
+        const isRejected = statusVal === 'ไม่อนุมัติ';
 
-    if (isPermitted || isClosed) {
-      actionBtn = `<button type="button" class="btn-sm" style="background:#059669;color:#fff;border:none;" onclick="openApprovedModal('${esc(ref)}', ${r._uiIdx ?? 'null'})">📥 ดาวน์โหลดเอกสาร</button>`;
-    } else if (isReqDoc) {
-      actionBtn = `<button type="button" class="btn-sm" style="background:#ea580c;color:#fff;border:none;" onclick="openContractorEdit('${esc(ref)}', ${r._uiIdx ?? 'null'})">✏️ แนบเอกสารเพิ่มเติม</button>`;
-    } else if (isRejected) {
-      actionBtn = `<span style="font-size:0.8rem;color:#991b1b;font-weight:600;">(ไม่อนุมัติ)</span>`;
-    } else {
-      actionBtn = `<button type="button" class="btn-sm" onclick="openContractorEdit('${esc(ref)}', ${r._uiIdx ?? 'null'})">✏️ ดู/แก้ไขข้อมูล</button>`;
-    }
-    if (isAdminLoggedIn) {
-      actionBtn += `<button type="button" class="btn-sm" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:6px; margin-left:6px; font-weight:600; cursor:pointer;" onclick="event.stopPropagation(); adminDeleteRequestAction('${esc(ref)}', '${esc(r[2] || '')}', ${r._uiIdx ?? 'null'})" title="ลบคำขอออกจากระบบ (Admin)">🗑️ ลบ</button>`;
-    }
-
-    let statusCellContent = '';
-    if (isReqDoc) {
-      const noteHtml = formatStatusSafetyNoteHtml(noteVal);
-      statusCellContent = `
-        <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-          <span class="status-badge ${getStatusBadgeClass(statusVal)}">${esc(statusVal)}</span>
-          ${noteHtml ? `<div class="status-safety-note"><b>📌 จป.:</b> ${noteHtml}</div>` : ''}
-        </div>
-      `;
-    } else if (isPermitted || isClosed) {
-      statusCellContent = `<span class="status-badge ${getStatusBadgeClass(statusVal)}" style="cursor:pointer;" onclick="openApprovedModal('${esc(ref)}', ${r._uiIdx ?? 'null'})">${esc(statusVal)}</span>`;
-    } else {
-      statusCellContent = `<span class="status-badge ${getStatusBadgeClass(statusVal)}">${esc(statusVal)}</span>`;
-    }
-
-    return '<tr>' + visibleIndices.map(idx => {
-      const cell = r[idx] || '';
-      if (idx === statusIdx) {
-        return `<td class="col-status">${statusCellContent}</td>`;
-      }
-      if (idx === 1) {
-        return `<td class="col-ref">${esc(cell)}</td>`;
-      }
-      const hName = (allHeaders[idx] || '').trim();
-      if (hName === 'Note' || hName.toLowerCase() === 'note' || idx === 13) {
-        const noteText = String(cell || '').trim();
-        if (noteText) {
-          return `<td style="min-width:140px; max-width:240px;">
-            <div style="background:rgba(245, 158, 11, 0.2); border:1px solid rgba(251, 191, 36, 0.6); padding:6px 10px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.25);">
-              <span style="font-size:0.84rem; color:#fef08a; line-height:1.45; word-break:break-word; font-weight:500;" title="${esc(noteText)}">📝 ${esc(noteText)}</span>
-            </div>
-          </td>`;
+        if (isPermitted || isClosed) {
+          actionBtn = `<button type="button" class="btn-sm" style="background:#059669;color:#fff;border:none;" onclick="openApprovedModal('${esc(ref)}', ${r._uiIdx ?? 'null'})">📥 ดาวน์โหลดเอกสาร</button>`;
+        } else if (isReqDoc) {
+          actionBtn = `<button type="button" class="btn-sm" style="background:#ea580c;color:#fff;border:none;" onclick="openContractorEdit('${esc(ref)}', ${r._uiIdx ?? 'null'})">✏️ แนบเอกสารเพิ่มเติม</button>`;
+        } else if (isRejected) {
+          actionBtn = `<span style="font-size:0.8rem;color:#991b1b;font-weight:600;">(ไม่อนุมัติ)</span>`;
+        } else {
+          actionBtn = `<button type="button" class="btn-sm" onclick="openContractorEdit('${esc(ref)}', ${r._uiIdx ?? 'null'})">✏️ ดู/แก้ไขข้อมูล</button>`;
         }
-        return `<td style="text-align:center; color:var(--muted); font-size:0.85rem;">-</td>`;
-      }
-      if (allHeaders[idx] && (allHeaders[idx].includes('วันที่') || allHeaders[idx].includes('เวลา') || allHeaders[idx].includes('ถึงวันที่'))) {
-        return `<td class="col-date">${esc(formatDateDMY(cell))}</td>`;
-      }
-      return `<td>${esc(cell).replace(/\n/g, '<br>')}</td>`;
-    }).join('') + `<td>${actionBtn}</td></tr>`;
-  }).join('');
+        if (isAdminLoggedIn) {
+          actionBtn += `<button type="button" class="btn-sm" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:6px; margin-left:6px; font-weight:600; cursor:pointer;" onclick="event.stopPropagation(); adminDeleteRequestAction('${esc(ref)}', '${esc(r[2] || '')}', ${r._uiIdx ?? 'null'})" title="ลบคำขอออกจากระบบ (Admin)">🗑️ ลบ</button>`;
+        }
+
+        let statusCellContent = '';
+        if (isReqDoc) {
+          const noteHtml = formatStatusSafetyNoteHtml(noteVal);
+          statusCellContent = `
+            <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
+              <span class="status-badge ${getStatusBadgeClass(statusVal)}">${esc(statusVal)}</span>
+              ${noteHtml ? `<div class="status-safety-note"><b>📌 จป.:</b> ${noteHtml}</div>` : ''}
+            </div>
+          `;
+        } else if (isPermitted || isClosed) {
+          statusCellContent = `<span class="status-badge ${getStatusBadgeClass(statusVal)}" style="cursor:pointer;" onclick="openApprovedModal('${esc(ref)}', ${r._uiIdx ?? 'null'})">${esc(statusVal)}</span>`;
+        } else {
+          statusCellContent = `<span class="status-badge ${getStatusBadgeClass(statusVal)}">${esc(statusVal)}</span>`;
+        }
+
+        return '<tr>' + visibleIndices.map(idx => {
+          const cell = r[idx] || '';
+          if (idx === statusIdx) {
+            return `<td class="col-status">${statusCellContent}</td>`;
+          }
+          if (idx === 1) {
+            return `<td class="col-ref">${esc(cell)}</td>`;
+          }
+          const hName = (allHeaders[idx] || '').trim();
+          if (hName === 'Note' || hName.toLowerCase() === 'note' || idx === 13) {
+            const noteText = String(cell || '').trim();
+            if (noteText) {
+              return `<td style="min-width:140px; max-width:240px;">
+                <div style="background:rgba(245, 158, 11, 0.2); border:1px solid rgba(251, 191, 36, 0.6); padding:6px 10px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.25);">
+                  <span style="font-size:0.84rem; color:#fef08a; line-height:1.45; word-break:break-word; font-weight:500;" title="${esc(noteText)}">📝 ${esc(noteText)}</span>
+                </div>
+              </td>`;
+            }
+            return `<td style="text-align:center; color:var(--muted); font-size:0.85rem;">-</td>`;
+          }
+          if (allHeaders[idx] && (allHeaders[idx].includes('วันที่') || allHeaders[idx].includes('เวลา') || allHeaders[idx].includes('ถึงวันที่'))) {
+            return `<td class="col-date">${esc(formatDateDMY(cell))}</td>`;
+          }
+          return `<td>${esc(cell).replace(/\n/g, '<br>')}</td>`;
+        }).join('') + `<td>${actionBtn}</td></tr>`;
+      }).join('');
+    }
+  });
 }
 
 function getStatusBadgeClass(st) {
@@ -10910,39 +11191,48 @@ function renderSafetyQuizTable(records, isFiltered, scopeTotal, scopePassed) {
     empty.style.display = 'block';
     empty.textContent = selectedDate ? `📭 ไม่พบรายชื่อผู้ผ่านเกณฑ์ในวันที่ ${formatDateDMY(selectedDate)}` : '📭 ไม่พบประวัติการทำแบบทดสอบ';
     table.style.display = 'none';
+    AppPaginator.clear('safetyQuiz');
     return;
   }
 
   empty.style.display = 'none';
   table.style.display = 'block';
 
-  let html = '';
-  records.forEach((r, idx) => {
-    let statusBadge = '';
-    if (r.isExpired || r.status === 'ใบอนุญาตหมดอายุ') {
-      statusBadge = `<span class="badge" style="background:rgba(245,158,11,0.22); border:1px solid rgba(245,158,11,0.55); color:#fde047; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.82rem;">⚠️ ใบอนุญาตหมดอายุ</span>`;
-    } else if (r.isPass) {
-      statusBadge = `<span class="badge" style="background:rgba(16,185,129,0.22); border:1px solid rgba(16,185,129,0.55); color:#34d399; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.82rem;">✓ ผ่านเกณฑ์</span>`;
-    } else {
-      statusBadge = `<span class="badge" style="background:rgba(244,63,94,0.22); border:1px solid rgba(244,63,94,0.55); color:#f43f5e; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.82rem;">✕ ไม่ผ่านเกณฑ์</span>`;
+  AppPaginator.paginate('safetyQuiz', records, {
+    containerEl: table,
+    defaultSize: 15,
+    itemUnit: 'คน',
+    resetPage: true,
+    renderSlice: (pageRecords, startIndex) => {
+      let html = '';
+      pageRecords.forEach((r, idx) => {
+        let statusBadge = '';
+        if (r.isExpired || r.status === 'ใบอนุญาตหมดอายุ') {
+          statusBadge = `<span class="badge" style="background:rgba(245,158,11,0.22); border:1px solid rgba(245,158,11,0.55); color:#fde047; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.82rem;">⚠️ ใบอนุญาตหมดอายุ</span>`;
+        } else if (r.isPass) {
+          statusBadge = `<span class="badge" style="background:rgba(16,185,129,0.22); border:1px solid rgba(16,185,129,0.55); color:#34d399; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.82rem;">✓ ผ่านเกณฑ์</span>`;
+        } else {
+          statusBadge = `<span class="badge" style="background:rgba(244,63,94,0.22); border:1px solid rgba(244,63,94,0.55); color:#f43f5e; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.82rem;">✕ ไม่ผ่านเกณฑ์</span>`;
+        }
+
+        html += `
+          <tr>
+            <td style="text-align:center; color:#94a3b8; font-weight:600;">${startIndex + idx + 1}</td>
+            <td style="color:#cbd5e1; font-size:0.85rem; white-space:nowrap;">${esc(formatDateDMY(r.timestamp) || '-')}</td>
+            <td style="font-weight:700; color:#ffffff;">${esc(r.name || '-')}</td>
+            <td style="color:#38bdf8; font-size:0.88rem; font-weight:600;">${esc(r.company || '-')}</td>
+            <td style="color:#cbd5e1;">${esc(r.job || '-')}</td>
+            <td style="color:#38bdf8; font-family:monospace; white-space:nowrap; text-align:center;">${esc(formatDateDMY(r.trainingDate) || '-')}</td>
+            <td style="text-align:center; font-weight:700; color:#ffffff; font-family:monospace;">${esc(r.score || '-')} / 26</td>
+            <td style="text-align:center; font-weight:700; color:${r.isPass ? '#34d399' : '#f43f5e'}; font-family:monospace;">${esc(r.percentage || '-')}</td>
+            <td style="text-align:center; white-space:nowrap;">${statusBadge}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
     }
-
-    html += `
-      <tr>
-        <td style="text-align:center; color:#94a3b8; font-weight:600;">${idx + 1}</td>
-        <td style="color:#cbd5e1; font-size:0.85rem; white-space:nowrap;">${esc(formatDateDMY(r.timestamp) || '-')}</td>
-        <td style="font-weight:700; color:#ffffff;">${esc(r.name || '-')}</td>
-        <td style="color:#38bdf8; font-size:0.88rem; font-weight:600;">${esc(r.company || '-')}</td>
-        <td style="color:#cbd5e1;">${esc(r.job || '-')}</td>
-        <td style="color:#38bdf8; font-family:monospace; white-space:nowrap; text-align:center;">${esc(formatDateDMY(r.trainingDate) || '-')}</td>
-        <td style="text-align:center; font-weight:700; color:#ffffff; font-family:monospace;">${esc(r.score || '-')} / 26</td>
-        <td style="text-align:center; font-weight:700; color:${r.isPass ? '#34d399' : '#f43f5e'}; font-family:monospace;">${esc(r.percentage || '-')}</td>
-        <td style="text-align:center; white-space:nowrap;">${statusBadge}</td>
-      </tr>
-    `;
   });
-
-  tbody.innerHTML = html;
 }
 
 /* ----- ฟังก์ชันแชร์ลิงก์ดูผลการทำแบบทดสอบโดยตรง ----- */
@@ -11870,6 +12160,7 @@ function renderAdminRequestsTable(rows) {
     if (empty) empty.style.display = 'block';
     if (wrapper) wrapper.style.display = 'none';
     if (countText) countText.textContent = 'รายการทั้งหมด: 0 รายการ';
+    AppPaginator.clear('adminRequests');
     return;
   }
 
@@ -11877,33 +12168,41 @@ function renderAdminRequestsTable(rows) {
   if (wrapper) wrapper.style.display = 'block';
   if (countText) countText.textContent = 'รายการทั้งหมด: ' + rows.length + ' รายการ';
 
-  tbody.innerHTML = rows.map(r => {
-    const time = formatDateDMY(r[0] || '');
-    const ref = r[1] || '';
-    const comp = r[2] || '';
-    const contact = r[3] || '';
-    const phone = r[4] || '';
-    const wDate = formatDateRangeDMY(r[6], r[7]);
-    const wDetail = r[8] || '';
-    let status = r[11] || 'รอตรวจสอบ';
-    if (status === 'อนุญาตเข้าทำงาน') status = 'อนุมัติเข้าทำงาน';
+  AppPaginator.paginate('adminRequests', rows, {
+    containerEl: wrapper,
+    defaultSize: 10,
+    itemUnit: 'รายการ',
+    resetPage: true,
+    renderSlice: (pageRows) => {
+      tbody.innerHTML = pageRows.map(r => {
+        const time = formatDateDMY(r[0] || '');
+        const ref = r[1] || '';
+        const comp = r[2] || '';
+        const contact = r[3] || '';
+        const phone = r[4] || '';
+        const wDate = formatDateRangeDMY(r[6], r[7]);
+        const wDetail = r[8] || '';
+        let status = r[11] || 'รอตรวจสอบ';
+        if (status === 'อนุญาตเข้าทำงาน') status = 'อนุมัติเข้าทำงาน';
 
-    return `
-      <tr>
-        <td style="font-size:0.84rem; color:#94a3b8;">${esc(time)}</td>
-        <td style="font-weight:700; color:#38bdf8;">${esc(ref)}</td>
-        <td style="font-weight:600;">${esc(comp)}</td>
-        <td style="font-size:0.86rem;">${esc(contact)} ${phone ? `(${esc(phone)})` : ''}</td>
-        <td style="font-size:0.84rem; color:#cbd5e1;">${esc(wDate)}</td>
-        <td style="font-size:0.85rem; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(wDetail)}">${esc(wDetail)}</td>
-        <td><span class="status-badge ${getStatusBadgeClass(status)}">${esc(status)}</span></td>
-        <td style="text-align:center; white-space:nowrap;">
-          <button type="button" class="btn-sm" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:6px; cursor:pointer;" onclick="openSafetyReview('${esc(ref)}', ${r._uiIdx ?? 'null'})">👁️ ตรวจสอบ</button>
-          <button type="button" class="btn-sm" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:6px; margin-left:4px; cursor:pointer;" onclick="adminDeleteRequestAction('${esc(ref)}', '${esc(comp)}', ${r._uiIdx ?? 'null'})">🗑️ ลบคำขอ</button>
-        </td>
-      </tr>
-    `;
-  }).join('');
+        return `
+          <tr>
+            <td style="font-size:0.84rem; color:#94a3b8;">${esc(time)}</td>
+            <td style="font-weight:700; color:#38bdf8;">${esc(ref)}</td>
+            <td style="font-weight:600;">${esc(comp)}</td>
+            <td style="font-size:0.86rem;">${esc(contact)} ${phone ? `(${esc(phone)})` : ''}</td>
+            <td style="font-size:0.84rem; color:#cbd5e1;">${esc(wDate)}</td>
+            <td style="font-size:0.85rem; max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(wDetail)}">${esc(wDetail)}</td>
+            <td><span class="status-badge ${getStatusBadgeClass(status)}">${esc(status)}</span></td>
+            <td style="text-align:center; white-space:nowrap;">
+              <button type="button" class="btn-sm" style="background:#0284c7; color:#fff; border:none; padding:4px 8px; border-radius:6px; cursor:pointer;" onclick="openSafetyReview('${esc(ref)}', ${r._uiIdx ?? 'null'})">👁️ ตรวจสอบ</button>
+              <button type="button" class="btn-sm" style="background:#ef4444; color:#fff; border:none; padding:4px 8px; border-radius:6px; margin-left:4px; cursor:pointer;" onclick="adminDeleteRequestAction('${esc(ref)}', '${esc(comp)}', ${r._uiIdx ?? 'null'})">🗑️ ลบคำขอ</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+  });
 }
 
 function applyAdminRequestsFilter() {
@@ -12438,42 +12737,51 @@ function renderAdminLogsTable(logs, isFiltered) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
     table.style.display = 'none';
+    AppPaginator.clear('adminLogs');
     return;
   }
 
   empty.style.display = 'none';
   table.style.display = 'block';
 
-  let html = '';
-  logs.forEach(item => {
-    const isSuccess = (item.status || '').indexOf('สำเร็จ') !== -1 && (item.status || '').indexOf('ไม่สำเร็จ') === -1;
-    const statusBadge = isSuccess 
-      ? `<span class="badge" style="background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.5); color:#34d399; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.8rem;">✓ ${esc(item.status)}</span>`
-      : `<span class="badge" style="background:rgba(244,63,94,0.18); border:1px solid rgba(244,63,94,0.5); color:#f43f5e; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.8rem;">✕ ${esc(item.status)}</span>`;
+  AppPaginator.paginate('adminLogs', logs, {
+    containerEl: table,
+    defaultSize: 15,
+    itemUnit: 'รายการ',
+    resetPage: true,
+    renderSlice: (pageLogs) => {
+      let html = '';
+      pageLogs.forEach(item => {
+        const isSuccess = (item.status || '').indexOf('สำเร็จ') !== -1 && (item.status || '').indexOf('ไม่สำเร็จ') === -1;
+        const statusBadge = isSuccess 
+          ? `<span class="badge" style="background:rgba(16,185,129,0.18); border:1px solid rgba(16,185,129,0.5); color:#34d399; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.8rem;">✓ ${esc(item.status)}</span>`
+          : `<span class="badge" style="background:rgba(244,63,94,0.18); border:1px solid rgba(244,63,94,0.5); color:#f43f5e; font-weight:700; padding:4px 10px; border-radius:6px; font-size:0.8rem;">✕ ${esc(item.status)}</span>`;
 
-    let roleBadge = '';
-    const rLower = (item.role || '').toLowerCase();
-    if (rLower === 'admin') {
-      roleBadge = `<span class="badge-role-admin">👑 Admin</span>`;
-    } else if (rLower === 'safety') {
-      roleBadge = `<span class="badge-role-safety">🛡️ Safety</span>`;
-    } else {
-      roleBadge = `<span class="badge-role-contractor">👤 Contractor</span>`;
+        let roleBadge = '';
+        const rLower = (item.role || '').toLowerCase();
+        if (rLower === 'admin') {
+          roleBadge = `<span class="badge-role-admin">👑 Admin</span>`;
+        } else if (rLower === 'safety') {
+          roleBadge = `<span class="badge-role-safety">🛡️ Safety</span>`;
+        } else {
+          roleBadge = `<span class="badge-role-contractor">👤 Contractor</span>`;
+        }
+
+        html += `
+          <tr>
+            <td style="color:#cbd5e1; font-size:0.85rem; white-space:nowrap;">${esc(formatDateDMY(item.timestamp) || '-')}</td>
+            <td style="font-weight:700; color:#38bdf8; font-family:monospace; font-size:0.92rem;">${esc(item.user || '-')}</td>
+            <td>${roleBadge}</td>
+            <td style="font-weight:600; color:#ffffff;">${esc(item.contact || '-')}</td>
+            <td style="color:#cbd5e1;">${esc(item.company || '-')}</td>
+            <td>${statusBadge}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
     }
-
-    html += `
-      <tr>
-        <td style="color:#cbd5e1; font-size:0.85rem; white-space:nowrap;">${esc(formatDateDMY(item.timestamp) || '-')}</td>
-        <td style="font-weight:700; color:#38bdf8; font-family:monospace; font-size:0.92rem;">${esc(item.user || '-')}</td>
-        <td>${roleBadge}</td>
-        <td style="font-weight:600; color:#ffffff;">${esc(item.contact || '-')}</td>
-        <td style="color:#cbd5e1;">${esc(item.company || '-')}</td>
-        <td>${statusBadge}</td>
-      </tr>
-    `;
   });
-
-  tbody.innerHTML = html;
 }
 
 function applyAdminAccountFilter() {
@@ -12511,45 +12819,55 @@ function renderAdminAccountsTable(accounts, isFiltered) {
     tbody.innerHTML = '';
     empty.style.display = 'block';
     table.style.display = 'none';
+    AppPaginator.clear('adminAccounts');
     return;
   }
 
   empty.style.display = 'none';
   table.style.display = 'block';
 
-  let html = '';
-  accounts.forEach((acc, idx) => {
-    let roleBadge = '';
-    const rLower = (acc.role || '').toLowerCase();
-    if (rLower === 'admin') {
-      roleBadge = `<span class="badge-role-admin">👑 Admin</span>`;
-    } else if (rLower === 'safety') {
-      roleBadge = `<span class="badge-role-safety">🛡️ Safety</span>`;
-    } else {
-      roleBadge = `<span class="badge-role-contractor">👤 Contractor</span>`;
+  AppPaginator.paginate('adminAccounts', accounts, {
+    containerEl: table,
+    defaultSize: 15,
+    itemUnit: 'บัญชี',
+    resetPage: true,
+    renderSlice: (pageAccounts, startIndex) => {
+      let html = '';
+      pageAccounts.forEach((acc, idx) => {
+        let roleBadge = '';
+        const rLower = (acc.role || '').toLowerCase();
+        if (rLower === 'admin') {
+          roleBadge = `<span class="badge-role-admin">👑 Admin</span>`;
+        } else if (rLower === 'safety') {
+          roleBadge = `<span class="badge-role-safety">🛡️ Safety</span>`;
+        } else {
+          roleBadge = `<span class="badge-role-contractor">👤 Contractor</span>`;
+        }
+
+        const rowNo = startIndex + idx + 1;
+        const passId = `accPass_${rowNo}`;
+        const escapedPass = esc(acc.password || '');
+
+        html += `
+          <tr>
+            <td style="text-align:center; color:#94a3b8; font-weight:600;">${rowNo}</td>
+            <td style="font-weight:700; color:#38bdf8; font-family:monospace; font-size:0.92rem;">${esc(acc.user || '-')}</td>
+            <td style="white-space:nowrap;">
+              <span id="${passId}" style="font-family:monospace; letter-spacing:2px; font-weight:600; color:#e2e8f0;">••••••</span>
+              <button type="button" class="btn-sm" style="margin-left:6px; padding:2px 8px; font-size:0.75rem; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); color:#cbd5e1;" onclick="toggleAccountPassword('${passId}', '${escapedPass}', this)" title="ดู/ซ่อนรหัสผ่าน">👁️</button>
+            </td>
+            <td>${roleBadge}</td>
+            <td style="font-weight:600; color:#ffffff;">${esc(acc.company || '-')}</td>
+            <td style="color:#cbd5e1;">${esc(acc.contact || '-')}</td>
+            <td style="font-family:monospace; color:#38bdf8;">${esc(acc.phone || '-')}</td>
+            <td style="color:#cbd5e1; font-size:0.85rem;">${esc(acc.email || '-')}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
     }
-
-    const passId = `accPass_${idx}`;
-    const escapedPass = esc(acc.password || '');
-
-    html += `
-      <tr>
-        <td style="text-align:center; color:#94a3b8; font-weight:600;">${idx + 1}</td>
-        <td style="font-weight:700; color:#38bdf8; font-family:monospace; font-size:0.92rem;">${esc(acc.user || '-')}</td>
-        <td style="white-space:nowrap;">
-          <span id="${passId}" style="font-family:monospace; letter-spacing:2px; font-weight:600; color:#e2e8f0;">••••••</span>
-          <button type="button" class="btn-sm" style="margin-left:6px; padding:2px 8px; font-size:0.75rem; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2); color:#cbd5e1;" onclick="toggleAccountPassword('${passId}', '${escapedPass}', this)" title="ดู/ซ่อนรหัสผ่าน">👁️</button>
-        </td>
-        <td>${roleBadge}</td>
-        <td style="font-weight:600; color:#ffffff;">${esc(acc.company || '-')}</td>
-        <td style="color:#cbd5e1;">${esc(acc.contact || '-')}</td>
-        <td style="font-family:monospace; color:#38bdf8;">${esc(acc.phone || '-')}</td>
-        <td style="color:#cbd5e1; font-size:0.85rem;">${esc(acc.email || '-')}</td>
-      </tr>
-    `;
   });
-
-  tbody.innerHTML = html;
 }
 
 function toggleAccountPassword(spanId, rawPass, btn) {
@@ -12716,42 +13034,51 @@ function applySafetyFilter() {
   if (rows.length === 0) {
     const colSpanNum = isSafetyNotesVisible ? 9 : 8;
     $('safetyTbody').innerHTML = `<tr><td colspan="${colSpanNum}" style="text-align:center;padding:28px;color:var(--muted)">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>`;
+    AppPaginator.clear('safetyRequests');
     return;
   }
 
-  $('safetyTbody').innerHTML = rows.map(r => {
-    const ref = r[1] || '';
-    const dateRange = formatDateRangeDMY(r[6], r[7]);
-    let statusVal = r[11] || 'รอตรวจสอบ';
-    if (statusVal === 'อนุญาตเข้าทำงาน') statusVal = 'อนุมัติเข้าทำงาน';
-    const noteText = r[13] || '';
-    const noteHtml = noteText
-      ? `<div style="display:flex; align-items:flex-start; gap:6px; justify-content:space-between; background:rgba(245, 158, 11, 0.2); border:1px solid rgba(251, 191, 36, 0.6); padding:6px 8px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.25);">
-          <span style="font-size:0.84rem; color:#fef08a; line-height:1.45; word-break:break-word; max-width:160px; font-weight:500;" title="${esc(noteText)}">📝 ${esc(noteText)}</span>
-          <button type="button" class="btn-sm" style="padding:2px 6px; font-size:0.75rem; border:1px solid rgba(251, 191, 36, 0.6); background:rgba(251, 191, 36, 0.25); color:#fef08a; flex-shrink:0; cursor:pointer;" onclick="openNoteModal('${esc(ref)}', ${r._uiIdx ?? 'null'})" title="แก้ไข Note">✏️</button>
-        </div>`
-      : `<button type="button" class="btn-sm" style="padding:4px 10px; font-size:0.78rem; border:1px dashed rgba(255,255,255,0.3); background:rgba(255,255,255,0.06); color:#cbd5e1; border-radius:6px; cursor:pointer;" onclick="openNoteModal('${esc(ref)}', ${r._uiIdx ?? 'null'})" title="เพิ่ม Note บันทึกช่วยจำ">+ เพิ่ม Note</button>`;
+  AppPaginator.paginate('safetyRequests', rows, {
+    containerEl: $('safetyContainer'),
+    defaultSize: 10,
+    itemUnit: 'รายการ',
+    resetPage: true,
+    renderSlice: (pageRows) => {
+      $('safetyTbody').innerHTML = pageRows.map(r => {
+        const ref = r[1] || '';
+        const dateRange = formatDateRangeDMY(r[6], r[7]);
+        let statusVal = r[11] || 'รอตรวจสอบ';
+        if (statusVal === 'อนุญาตเข้าทำงาน') statusVal = 'อนุมัติเข้าทำงาน';
+        const noteText = r[13] || '';
+        const noteHtml = noteText
+          ? `<div style="display:flex; align-items:flex-start; gap:6px; justify-content:space-between; background:rgba(245, 158, 11, 0.2); border:1px solid rgba(251, 191, 36, 0.6); padding:6px 8px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.25);">
+              <span style="font-size:0.84rem; color:#fef08a; line-height:1.45; word-break:break-word; max-width:160px; font-weight:500;" title="${esc(noteText)}">📝 ${esc(noteText)}</span>
+              <button type="button" class="btn-sm" style="padding:2px 6px; font-size:0.75rem; border:1px solid rgba(251, 191, 36, 0.6); background:rgba(251, 191, 36, 0.25); color:#fef08a; flex-shrink:0; cursor:pointer;" onclick="openNoteModal('${esc(ref)}', ${r._uiIdx ?? 'null'})" title="แก้ไข Note">✏️</button>
+            </div>`
+          : `<button type="button" class="btn-sm" style="padding:4px 10px; font-size:0.78rem; border:1px dashed rgba(255,255,255,0.3); background:rgba(255,255,255,0.06); color:#cbd5e1; border-radius:6px; cursor:pointer;" onclick="openNoteModal('${esc(ref)}', ${r._uiIdx ?? 'null'})" title="เพิ่ม Note บันทึกช่วยจำ">+ เพิ่ม Note</button>`;
 
-    return `<tr>
-      <td class="col-date">${esc(formatDateDMY(r[0]))}</td>
-      <td class="col-ref">${esc(ref)}</td>
-      <td><b>${esc(r[2])}</b></td>
-      <td><span style="font-weight:500;">${esc(r[15] || '-')}</span></td>
-      <td class="col-date">${esc(dateRange)}</td>
-      <td>${esc(r[8])}</td>
-      <td class="col-status"><span class="status-badge ${getStatusBadgeClass(statusVal)}">${esc(statusVal)}</span></td>
-      <td class="col-safety-note" style="min-width:140px; max-width:210px; display:${isSafetyNotesVisible ? 'table-cell' : 'none'};">${noteHtml}</td>
-      <td>
-        <div style="display:flex; gap:4px; align-items:center;">
-          <button type="button" class="btn-sm" style="background:#0284c7;color:#fff;border:none;" onclick="openSafetyModal('${esc(ref)}', ${r._uiIdx ?? 'null'})">🔍 จัดการคำขอ</button>
-          ${(r[14] && isRequestApprovedForDownload(statusVal)) ? `
-            <button type="button" class="btn-sm" style="background:#dc2626;color:#fff;border:none;" onclick="downloadRowWorkersPdf('${esc(ref)}', this)" title="ดาวน์โหลด PDF (F-HSE-075)">📄 PDF</button>
-            <button type="button" class="btn-sm" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="downloadRowWorkersExcel('${esc(ref)}')" title="ดาวน์โหลด Excel รายชื่อผู้ปฏิบัติงาน">📊 Excel</button>
-          ` : ''}
-        </div>
-      </td>
-    </tr>`;
-  }).join('');
+        return `<tr>
+          <td class="col-date">${esc(formatDateDMY(r[0]))}</td>
+          <td class="col-ref">${esc(ref)}</td>
+          <td><b>${esc(r[2])}</b></td>
+          <td><span style="font-weight:500;">${esc(r[15] || '-')}</span></td>
+          <td class="col-date">${esc(dateRange)}</td>
+          <td>${esc(r[8])}</td>
+          <td class="col-status"><span class="status-badge ${getStatusBadgeClass(statusVal)}">${esc(statusVal)}</span></td>
+          <td class="col-safety-note" style="min-width:140px; max-width:210px; display:${isSafetyNotesVisible ? 'table-cell' : 'none'};">${noteHtml}</td>
+          <td>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <button type="button" class="btn-sm" style="background:#0284c7;color:#fff;border:none;" onclick="openSafetyModal('${esc(ref)}', ${r._uiIdx ?? 'null'})">🔍 จัดการคำขอ</button>
+              ${(r[14] && isRequestApprovedForDownload(statusVal)) ? `
+                <button type="button" class="btn-sm" style="background:#dc2626;color:#fff;border:none;" onclick="downloadRowWorkersPdf('${esc(ref)}', this)" title="ดาวน์โหลด PDF (F-HSE-075)">📄 PDF</button>
+                <button type="button" class="btn-sm" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0;" onclick="downloadRowWorkersExcel('${esc(ref)}')" title="ดาวน์โหลด Excel รายชื่อผู้ปฏิบัติงาน">📊 Excel</button>
+              ` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+  });
 }
 
 function openSafetyModal(ref, uiIdx) {
