@@ -49,6 +49,8 @@ function createHandlers(ctx) {
       requestsSvc.updateRequestStatus(ref, newStatus, note, safetyUser, newDates, rowHint),
     updateRequestWorkDates: (ref, newWorkDate, newWorkEndDate, safetyUser, rowHint) =>
       requestsSvc.updateRequestWorkDates(ref, newWorkDate, newWorkEndDate, safetyUser, rowHint),
+    updateRequestWorkers: (ref, workersInput, safetyUser, rowHint) =>
+      requestsSvc.updateRequestWorkers(ref, workersInput, safetyUser, rowHint),
     saveSafetyNote: (ref, note, safetyUser, rowHint) =>
       requestsSvc.saveSafetyNote(ref, note, safetyUser, rowHint),
     saveSecurityPassNote: (ref, note, rowHint) =>
