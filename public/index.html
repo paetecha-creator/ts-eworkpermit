@@ -4447,6 +4447,135 @@
     user-select: none;
   }
 
+  /* 7. Safety Modal Inline Workers Editor (Edit / Add / Delete Trained Workers) */
+  .sw-count-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 1px 9px;
+    border-radius: 999px;
+  }
+
+  html[data-theme="light"] .sw-count-tag {
+    color: #0369a1;
+    background: #e0f2fe;
+    border-color: rgba(2, 132, 199, 0.35);
+  }
+
+  .safety-workers-editor {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  html[data-theme="light"] .safety-workers-editor {
+    background: #f8fafc;
+    border: 1px solid rgba(14, 165, 233, 0.42);
+    box-shadow: inset 0 1px 0 #ffffff, 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+
+  .sw-edit-row {
+    display: grid;
+    grid-template-columns: 28px minmax(140px, 1.8fr) 138px 78px 34px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .sw-edit-row {
+      grid-template-columns: 24px 1fr 34px;
+    }
+    .sw-edit-row .sw-date-inp,
+    .sw-edit-row .sw-score-inp {
+      grid-column: 2 / 3;
+    }
+  }
+
+  .sw-edit-num {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  .sw-edit-row input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 9px !important;
+    font-size: 0.84rem !important;
+    border-radius: 8px !important;
+  }
+
+  .sw-btn-del {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px !important;
+    background: rgba(239, 68, 68, 0.16) !important;
+    border: 1px solid rgba(239, 68, 68, 0.45) !important;
+    color: #f87171 !important;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+
+  .sw-btn-del:hover {
+    background: rgba(239, 68, 68, 0.28) !important;
+  }
+
+  html[data-theme="light"] .sw-btn-del {
+    background: #fef2f2 !important;
+    border-color: #fca5a5 !important;
+    color: #dc2626 !important;
+  }
+
+  .sw-picker-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px dashed rgba(56, 189, 248, 0.45);
+  }
+
+  html[data-theme="light"] .sw-picker-box {
+    background: #f0f9ff;
+    border-color: #38bdf8;
+  }
+
+  .sw-picker-list {
+    max-height: 195px;
+    overflow-y: auto;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sw-picker-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 0.82rem;
+  }
+
+  html[data-theme="light"] .sw-picker-item {
+    background: #ffffff;
+    border-color: rgba(148, 163, 184, 0.35);
+    color: #0f172a;
+  }
+
   /* 5. Centered Circular Company-Logo Wait Countdown Loader */
   .preloader-logo-img {
     width: 34px;
@@ -13177,24 +13306,62 @@ function openSafetyModal(ref, uiIdx) {
         <div><b style="color:#cbd5e1;">สถานะคำขอ:</b> <span class="status-badge ${getStatusBadgeClass(curStatus)}">${esc(curStatus)}</span></div>
         <div style="grid-column:1/-1;"><b style="color:#cbd5e1;">รายละเอียด:</b> <span style="color:#ffffff;">${esc(row[8])}</span></div>
         
-        ${workersText ? `
-          <div style="grid-column:1/-1; margin-top:6px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.2);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+        <div style="grid-column:1/-1; margin-top:6px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.2);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+            <div style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <b style="color:#ffffff;">🎓 รายชื่อผู้ปฏิบัติงานที่ผ่านการอบรม:</b>
-              ${isRequestApprovedForDownload(curStatus) ? `
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn-sm" style="background:linear-gradient(135deg, #e11d48 0%, #be123c 100%); color:#ffffff; border:1px solid rgba(255,255,255,0.3); font-weight:700;" onclick="downloadSafetyModalWorkersPdf(this)">
-                    📄 ดาวน์โหลด PDF (F-HSE-075)
-                  </button>
-                  <button type="button" class="btn-sm" style="background:rgba(16,185,129,0.25); color:#ffffff; border:1px solid rgba(52,211,153,0.5); font-weight:700;" onclick="downloadSafetyModalWorkersExcel()">
-                    📊 Excel
-                  </button>
-                </div>
-              ` : ''}
+              <span id="safetyWorkersCountTag" class="sw-count-tag">${parseWorkersText(workersText).length} คน</span>
             </div>
-            <div style="margin-top:4px; font-size:0.86rem; color:#f1f5f9; background:rgba(255,255,255,0.06); padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.16); white-space:pre-line;">${esc(formatDateDMY(workersText))}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-sm" id="btnToggleSafetyWorkersEdit" onclick="toggleSafetyWorkersEdit()" style="background:#0284c7; color:#ffffff; border:1px solid #38bdf8; font-weight:600; padding:4px 11px; font-size:0.8rem; border-radius:6px; cursor:pointer;">
+                ✏️ แก้ไข/เพิ่มรายชื่อ
+              </button>
+              <span id="safetyModalWorkersExportBtns" style="display:${(isRequestApprovedForDownload(curStatus) && workersText) ? 'inline-flex' : 'none'}; gap:6px;">
+                <button type="button" class="btn-sm" style="background:linear-gradient(135deg, #e11d48 0%, #be123c 100%); color:#ffffff; border:1px solid rgba(255,255,255,0.3); font-weight:700;" onclick="downloadSafetyModalWorkersPdf(this)">
+                  📄 ดาวน์โหลด PDF (F-HSE-075)
+                </button>
+                <button type="button" class="btn-sm" style="background:rgba(16,185,129,0.25); color:#ffffff; border:1px solid rgba(52,211,153,0.5); font-weight:700;" onclick="downloadSafetyModalWorkersExcel()">
+                  📊 Excel
+                </button>
+              </span>
+            </div>
           </div>
-        ` : ''}
+          <div id="safetyModalWorkersDisplay" style="margin-top:4px; font-size:0.86rem; color:#f1f5f9; background:rgba(255,255,255,0.06); padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.16); white-space:pre-line;">${workersText ? esc(formatDateDMY(workersText)) : '<span style="color:#94a3b8; font-style:italic;">(ยังไม่มีรายชื่อผู้ปฏิบัติงาน — กด "✏️ แก้ไข/เพิ่มรายชื่อ" เพื่อเพิ่ม)</span>'}</div>
+          <div id="safetyWorkersEditSection" class="safety-workers-editor" style="display:none;">
+            <div style="display:grid; grid-template-columns:28px minmax(140px,1.8fr) 138px 78px 34px; gap:8px; font-size:0.76rem; font-weight:700; color:#94a3b8; margin-bottom:6px; padding:0 2px;">
+              <span style="text-align:center;">#</span>
+              <span>ชื่อ - นามสกุล (ไม่ต้องใส่คำนำหน้า)</span>
+              <span>วันที่อบรม</span>
+              <span>คะแนน</span>
+              <span></span>
+            </div>
+            <div id="safetyWorkersEditRows"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn-sm" onclick="addSafetyWorkerDraftRow()" style="background:rgba(14,165,233,0.16); color:#38bdf8; border:1px solid rgba(14,165,233,0.45); font-weight:700; padding:5px 12px; border-radius:8px; cursor:pointer;">
+                ➕ เพิ่มรายชื่อเอง
+              </button>
+              <button type="button" class="btn-sm" onclick="toggleSafetyWorkersPicker()" style="background:rgba(16,185,129,0.16); color:#34d399; border:1px solid rgba(16,185,129,0.45); font-weight:700; padding:5px 12px; border-radius:8px; cursor:pointer;">
+                🎓 ดึงจากผู้ผ่านอบรมในระบบ
+              </button>
+            </div>
+            <div id="safetyWorkersPickerBox" class="sw-picker-box" style="display:none;">
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <input type="text" id="safetyWorkersPickerSearch" placeholder="🔍 ค้นหาชื่อ หรือบริษัทผู้ผ่านอบรม..." oninput="renderSafetyWorkersPickerList()" style="flex:1; min-width:180px; padding:6px 10px; font-size:0.84rem; border-radius:8px;">
+                <button type="button" class="btn-sm" onclick="toggleSafetyWorkersPicker(false)" style="padding:5px 10px; font-size:0.78rem;">ปิด</button>
+              </div>
+              <div id="safetyWorkersPickerList" class="sw-picker-list"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:1px dashed rgba(148,163,184,0.3);">
+              <button type="button" class="btn-sm" id="btnSaveSafetyWorkers" onclick="saveSafetyWorkers()" style="background:#10b981; color:#ffffff; border:1px solid #34d399; font-weight:700; padding:6px 16px; font-size:0.84rem; border-radius:8px; cursor:pointer;">
+                💾 บันทึกรายชื่อ
+              </button>
+              <button type="button" class="btn-sm" onclick="toggleSafetyWorkersEdit(false)" style="background:transparent; color:#94a3b8; border:1px solid #64748b; padding:6px 12px; font-size:0.84rem; border-radius:8px; cursor:pointer;">
+                ยกเลิก
+              </button>
+              <span style="font-size:0.76rem; color:#94a3b8;">* กดบันทึกเพื่ออัปเดตรายชื่อลงฐานข้อมูล (ใช้ได้ทันทีกับ PDF F-HSE-075 และหน้า รปภ.)</span>
+            </div>
+          </div>
+        </div>
 
         <div style="grid-column:1/-1; margin-top:6px; padding-top:10px; border-top:1px dashed rgba(255,255,255,0.2);">
           <b style="color:#ffffff;">📋 รายการเอกสารที่ต้องแนบ:</b>
@@ -13534,6 +13701,290 @@ function saveSafetyWorkDates() {
       showAppAlert('เกิดข้อผิดพลาด', err.message || err, 'error');
     })
     .updateRequestWorkDates(currentSafetyRef, sDate, eDate, safetyLoggedUser, rowHint);
+}
+
+/* ----- แก้ไข / เพิ่ม / ลบ รายชื่อผู้ปฏิบัติงานที่ผ่านการอบรม (เฉพาะ จป. / Admin) ----- */
+let safetyEditingWorkersList = [];
+let safetyWorkersPickerLoaded = false;
+
+function normalizeDateForInputYMD(val) {
+  const s = String(val || '').trim();
+  if (!s || s === '-') return '';
+  let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m) {
+    let y = parseInt(m[1], 10);
+    if (y > 2400) y -= 543;
+    return `${y}-${('0' + m[2]).slice(-2)}-${('0' + m[3]).slice(-2)}`;
+  }
+  m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (m) {
+    let y = parseInt(m[3], 10);
+    if (y > 2400) y -= 543;
+    return `${y}-${('0' + m[2]).slice(-2)}-${('0' + m[1]).slice(-2)}`;
+  }
+  return '';
+}
+
+function getCurrentSafetyModalRow() {
+  let row = (safetyData && safetyData.rows) ? findRequestRowMatch(safetyData.rows, currentSafetyRef, currentSafetyUiIdx, currentSafetyRowHint) : null;
+  if (!row && adminRequestsData && adminRequestsData.rows) {
+    row = findRequestRowMatch(adminRequestsData.rows, currentSafetyRef, currentSafetyUiIdx, currentSafetyRowHint);
+  }
+  if (!row && allRequestsData && allRequestsData.rows) {
+    row = findRequestRowMatch(allRequestsData.rows, currentSafetyRef, currentSafetyUiIdx, currentSafetyRowHint);
+  }
+  return row;
+}
+
+function toggleSafetyWorkersEdit(forceShow) {
+  const sec = $('safetyWorkersEditSection');
+  const btn = $('btnToggleSafetyWorkersEdit');
+  if (!sec) return;
+  const shouldShow = (typeof forceShow === 'boolean') ? forceShow : (sec.style.display === 'none');
+  if (shouldShow) {
+    const row = getCurrentSafetyModalRow();
+    const rawWorkers = row ? (row[14] || '') : '';
+    safetyEditingWorkersList = parseWorkersText(rawWorkers).map(w => ({
+      name: cleanWorkerName(w.name || ''),
+      date: normalizeDateForInputYMD(w.date || ''),
+      score: String(w.score || '').replace(/คะแนน/g, '').replace(/^-$/, '').trim()
+    }));
+    renderSafetyWorkersEditRows();
+    sec.style.display = 'block';
+    if (btn) btn.textContent = '✕ ปิดแก้ไขรายชื่อ';
+  } else {
+    sec.style.display = 'none';
+    const picker = $('safetyWorkersPickerBox');
+    if (picker) picker.style.display = 'none';
+    if (btn) btn.textContent = '✏️ แก้ไข/เพิ่มรายชื่อ';
+  }
+}
+
+function syncSafetyWorkersDraftFromInputs() {
+  const rowsWrap = $('safetyWorkersEditRows');
+  if (!rowsWrap) return;
+  const rowEls = rowsWrap.querySelectorAll('.sw-edit-row');
+  const updated = [];
+  rowEls.forEach(el => {
+    const nameEl = el.querySelector('.sw-name-inp');
+    const dateEl = el.querySelector('.sw-date-inp');
+    const scoreEl = el.querySelector('.sw-score-inp');
+    updated.push({
+      name: nameEl ? nameEl.value.trim() : '',
+      date: dateEl ? dateEl.value.trim() : '',
+      score: scoreEl ? scoreEl.value.trim() : ''
+    });
+  });
+  safetyEditingWorkersList = updated;
+}
+
+function renderSafetyWorkersEditRows() {
+  const wrap = $('safetyWorkersEditRows');
+  if (!wrap) return;
+  if (!safetyEditingWorkersList.length) {
+    wrap.innerHTML = '<div style="text-align:center; padding:12px; font-size:0.84rem; color:#94a3b8; border:1px dashed rgba(148,163,184,0.3); border-radius:8px;">ยังไม่มีรายชื่อ — กด "➕ เพิ่มรายชื่อเอง" หรือ "🎓 ดึงจากผู้ผ่านอบรมในระบบ"</div>';
+    return;
+  }
+  wrap.innerHTML = safetyEditingWorkersList.map((w, idx) => `
+    <div class="sw-edit-row" data-idx="${idx}">
+      <span class="sw-edit-num">${idx + 1}.</span>
+      <input type="text" class="sw-name-inp" value="${esc(w.name || '')}" placeholder="ชื่อ - นามสกุล" onblur="this.value = cleanWorkerName(this.value); syncSafetyWorkersDraftFromInputs();" oninput="syncSafetyWorkersDraftFromInputs()">
+      <input type="date" class="sw-date-inp" value="${esc(w.date || '')}" onchange="syncSafetyWorkersDraftFromInputs()">
+      <input type="text" class="sw-score-inp" value="${esc(w.score || '')}" placeholder="คะแนน" oninput="syncSafetyWorkersDraftFromInputs()">
+      <button type="button" class="sw-btn-del" onclick="removeSafetyWorkerDraftRow(${idx})" title="ลบรายชื่อนี้">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function addSafetyWorkerDraftRow(prefill) {
+  syncSafetyWorkersDraftFromInputs();
+  const item = prefill || { name: '', date: '', score: '' };
+  safetyEditingWorkersList.push({
+    name: cleanWorkerName(item.name || ''),
+    date: normalizeDateForInputYMD(item.date || ''),
+    score: String(item.score != null ? item.score : '').replace(/คะแนน/g, '').replace(/^-$/, '').trim()
+  });
+  renderSafetyWorkersEditRows();
+  if (!prefill) {
+    const inputs = $('safetyWorkersEditRows') ? $('safetyWorkersEditRows').querySelectorAll('.sw-name-inp') : [];
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  }
+}
+
+function removeSafetyWorkerDraftRow(idx) {
+  syncSafetyWorkersDraftFromInputs();
+  safetyEditingWorkersList.splice(idx, 1);
+  renderSafetyWorkersEditRows();
+}
+
+function toggleSafetyWorkersPicker(forceShow) {
+  const box = $('safetyWorkersPickerBox');
+  if (!box) return;
+  const shouldShow = (typeof forceShow === 'boolean') ? forceShow : (box.style.display === 'none');
+  if (!shouldShow) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'block';
+  const searchEl = $('safetyWorkersPickerSearch');
+  if (searchEl) {
+    const row = getCurrentSafetyModalRow();
+    if (!searchEl.value && row && row[2]) {
+      searchEl.placeholder = '🔍 ค้นหาชื่อ หรือบริษัท (เช่น ' + String(row[2]).slice(0, 22) + ')…';
+    }
+    searchEl.focus();
+  }
+  const hasCache = (typeof rawTrainedWorkers !== 'undefined' && Array.isArray(rawTrainedWorkers) && rawTrainedWorkers.length > 0);
+  if (hasCache || safetyWorkersPickerLoaded) {
+    renderSafetyWorkersPickerList();
+    return;
+  }
+  const listEl = $('safetyWorkersPickerList');
+  if (listEl) listEl.innerHTML = '<div style="text-align:center; padding:12px; font-size:0.82rem; color:#94a3b8;">⏳ กำลังโหลดรายชื่อผู้ผ่านอบรมในระบบ…</div>';
+  google.script.run
+    .withSuccessHandler(res => {
+      safetyWorkersPickerLoaded = true;
+      if (res && res.success && Array.isArray(res.workers)) {
+        if (typeof rawTrainedWorkers !== 'undefined') rawTrainedWorkers = res.workers;
+        else window._safetyTrainedWorkersFallback = res.workers;
+      }
+      renderSafetyWorkersPickerList();
+    })
+    .withFailureHandler(err => {
+      if (listEl) listEl.innerHTML = '<div style="text-align:center; padding:10px; color:#f87171; font-size:0.82rem;">⚠️ โหลดรายชื่อไม่สำเร็จ: ' + esc(err.message || err) + '</div>';
+    })
+    .getPassedTrainedWorkers();
+}
+
+function renderSafetyWorkersPickerList() {
+  const listEl = $('safetyWorkersPickerList');
+  if (!listEl) return;
+  const source = (typeof rawTrainedWorkers !== 'undefined' && Array.isArray(rawTrainedWorkers) && rawTrainedWorkers.length)
+    ? rawTrainedWorkers
+    : (window._safetyTrainedWorkersFallback || []);
+  if (!source.length) {
+    listEl.innerHTML = '<div style="text-align:center; padding:10px; font-size:0.82rem; color:#94a3b8;">ไม่พบรายชื่อผู้ผ่านอบรมในระบบ</div>';
+    return;
+  }
+  const q = ($('safetyWorkersPickerSearch') ? $('safetyWorkersPickerSearch').value : '').trim().toLowerCase();
+  const qKey = getWorkerComparisonKey(q);
+
+  syncSafetyWorkersDraftFromInputs();
+  const existingKeys = new Set(safetyEditingWorkersList.map(w => getWorkerComparisonKey(w.name)).filter(Boolean));
+
+  const filtered = source.filter(w => {
+    if (!q) return true;
+    const wKey = getWorkerComparisonKey(w.name);
+    return (w.name || '').toLowerCase().includes(q) ||
+           (wKey && qKey && wKey.includes(qKey)) ||
+           (w.company || '').toLowerCase().includes(q) ||
+           (w.job || '').toLowerCase().includes(q);
+  }).slice(0, 40);
+
+  if (!filtered.length) {
+    listEl.innerHTML = '<div style="text-align:center; padding:10px; font-size:0.82rem; color:#94a3b8;">ไม่พบรายชื่อที่ตรงกับคำค้นหา</div>';
+    return;
+  }
+
+  window._safetyPickerSlice = filtered;
+  listEl.innerHTML = filtered.map((w, i) => {
+    const alreadyAdded = existingKeys.has(getWorkerComparisonKey(w.name));
+    return `
+      <div class="sw-picker-item">
+        <div style="min-width:0; flex:1;">
+          <div style="font-weight:700;">${esc(w.name)}</div>
+          <div style="font-size:0.76rem; color:#94a3b8;">${esc(w.company || '-')} • อบรม: ${esc(formatDateDMY(w.date) || '-')} • คะแนน: ${esc(w.score || '-')}</div>
+        </div>
+        <button type="button" class="btn-sm" ${alreadyAdded ? 'disabled' : ''} onclick="pickPassedWorkerForSafety(${i})" style="padding:4px 10px; font-size:0.78rem; border-radius:7px; flex-shrink:0; ${alreadyAdded ? 'opacity:0.55;' : 'background:#0284c7; color:#fff; border:none;'}">
+          ${alreadyAdded ? '✓ เพิ่มแล้ว' : '+ เพิ่ม'}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function pickPassedWorkerForSafety(sliceIdx) {
+  const w = window._safetyPickerSlice && window._safetyPickerSlice[sliceIdx];
+  if (!w) return;
+  syncSafetyWorkersDraftFromInputs();
+  const key = getWorkerComparisonKey(w.name);
+  if (safetyEditingWorkersList.some(item => getWorkerComparisonKey(item.name) === key)) {
+    showToast('รายชื่อนี้อยู่ในรายการแล้ว');
+    return;
+  }
+  addSafetyWorkerDraftRow({ name: w.name, date: w.date, score: w.score });
+  renderSafetyWorkersPickerList();
+  showToast('✓ เพิ่ม "' + w.name + '" เข้าสู่รายการแก้ไขแล้ว');
+}
+
+function saveSafetyWorkers() {
+  if (!currentSafetyRef) return;
+  syncSafetyWorkersDraftFromInputs();
+
+  const cleanedList = safetyEditingWorkersList
+    .map(w => ({
+      name: cleanWorkerName(w.name || ''),
+      date: (w.date || '').trim(),
+      score: String(w.score || '').replace(/คะแนน/g, '').trim()
+    }))
+    .filter(w => w.name);
+
+  const btn = $('btnSaveSafetyWorkers');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'กำลังบันทึก…';
+  }
+
+  const actorUser = (isAdminLoggedIn && adminLoggedUser) ? adminLoggedUser : safetyLoggedUser;
+  const rowHint = currentSafetyRowHint ? { ...currentSafetyRowHint } : null;
+  const uiIdx = currentSafetyUiIdx;
+
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '💾 บันทึกรายชื่อ';
+      }
+      if (res && res.success) {
+        const newWorkersStr = res.workersStr || '';
+        [safetyData, allRequestsData, adminRequestsData, securityData].forEach(ds => {
+          if (ds && Array.isArray(ds.rows)) {
+            const matchRow = findRequestRowMatch(ds.rows, currentSafetyRef, ds === safetyData ? uiIdx : null, rowHint);
+            if (matchRow) matchRow[14] = newWorkersStr;
+          }
+        });
+
+        const dispEl = $('safetyModalWorkersDisplay');
+        if (dispEl) {
+          dispEl.innerHTML = newWorkersStr
+            ? esc(formatDateDMY(newWorkersStr))
+            : '<span style="color:#94a3b8; font-style:italic;">(ยังไม่มีรายชื่อผู้ปฏิบัติงาน — กด "✏️ แก้ไข/เพิ่มรายชื่อ" เพื่อเพิ่ม)</span>';
+        }
+        const countTag = $('safetyWorkersCountTag');
+        if (countTag) countTag.textContent = (res.count || 0) + ' คน';
+
+        const expWrap = $('safetyModalWorkersExportBtns');
+        if (expWrap) {
+          const curRow = getCurrentSafetyModalRow();
+          const curSt = curRow ? (curRow[11] || '') : '';
+          expWrap.style.display = (isRequestApprovedForDownload(curSt) && newWorkersStr) ? 'inline-flex' : 'none';
+        }
+
+        toggleSafetyWorkersEdit(false);
+        applySafetyFilter();
+        showToast(`✓ บันทึกรายชื่อผู้ปฏิบัติงานของคำขอ ${currentSafetyRef} เรียบร้อยแล้ว (${res.count || 0} คน)`);
+      } else {
+        showAppAlert('เกิดข้อผิดพลาด', (res && res.error) || 'ไม่สามารถบันทึกรายชื่อผู้ปฏิบัติงานได้', 'error');
+      }
+    })
+    .withFailureHandler(err => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '💾 บันทึกรายชื่อ';
+      }
+      showAppAlert('เกิดข้อผิดพลาด', err.message || err, 'error');
+    })
+    .updateRequestWorkers(currentSafetyRef, cleanedList, actorUser, rowHint);
 }
 
 function showSafetyApproveNoteChoiceConfirm(ref, note, pastDateWarnHtml, onClearAndApprove, onKeepAndApprove) {
