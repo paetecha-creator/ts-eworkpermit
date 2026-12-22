@@ -845,6 +845,83 @@
     margin-top: 2px;
   }
 
+  /* Work-Type Option Cards with Distinct Safety Icons */
+  .check.wt-check {
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .check.wt-check input[type="checkbox"] {
+    margin-top: 0;
+  }
+
+  .wt-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid transparent;
+  }
+
+  .wt-icon-badge svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .check.wt-check:hover .wt-icon-badge {
+    transform: scale(1.07);
+  }
+
+  .wt-label-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.38;
+  }
+
+  /* Per-hazard color accents (Dark Mode default) */
+  .wt-hot .wt-icon-badge { color: #fb923c; background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.34); }
+  .wt-height .wt-icon-badge { color: #38bdf8; background: rgba(14, 165, 233, 0.16); border-color: rgba(14, 165, 233, 0.34); }
+  .wt-crane .wt-icon-badge { color: #fbbf24; background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.34); }
+  .wt-confined .wt-icon-badge { color: #c084fc; background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.34); }
+  .wt-excavation .wt-icon-badge { color: #d97706; background: rgba(180, 83, 9, 0.22); border-color: rgba(217, 119, 6, 0.38); }
+  .wt-cold .wt-icon-badge { color: #34d399; background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.34); }
+
+  /* Checked highlight (Dark Mode) */
+  .check.wt-hot:has(input:checked) { border-color: rgba(249, 115, 22, 0.72); background: rgba(249, 115, 22, 0.14); box-shadow: 0 4px 16px rgba(249, 115, 22, 0.18); }
+  .check.wt-height:has(input:checked) { border-color: rgba(14, 165, 233, 0.72); background: rgba(14, 165, 233, 0.14); box-shadow: 0 4px 16px rgba(14, 165, 233, 0.18); }
+  .check.wt-crane:has(input:checked) { border-color: rgba(245, 158, 11, 0.72); background: rgba(245, 158, 11, 0.14); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.18); }
+  .check.wt-confined:has(input:checked) { border-color: rgba(168, 85, 247, 0.72); background: rgba(168, 85, 247, 0.14); box-shadow: 0 4px 16px rgba(168, 85, 247, 0.18); }
+  .check.wt-excavation:has(input:checked) { border-color: rgba(217, 119, 6, 0.72); background: rgba(180, 83, 9, 0.18); box-shadow: 0 4px 16px rgba(180, 83, 9, 0.2); }
+  .check.wt-cold:has(input:checked) { border-color: rgba(16, 185, 129, 0.72); background: rgba(16, 185, 129, 0.14); box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18); }
+
+  /* Per-hazard color accents (Light Mode) */
+  html[data-theme="light"] .wt-hot .wt-icon-badge { color: #dc2626; background: #fee2e2; border-color: rgba(220, 38, 38, 0.24); }
+  html[data-theme="light"] .wt-height .wt-icon-badge { color: #0284c7; background: #e0f2fe; border-color: rgba(2, 132, 199, 0.24); }
+  html[data-theme="light"] .wt-crane .wt-icon-badge { color: #d97706; background: #fef3c7; border-color: rgba(217, 119, 6, 0.28); }
+  html[data-theme="light"] .wt-confined .wt-icon-badge { color: #7c3aed; background: #ede9fe; border-color: rgba(124, 58, 237, 0.25); }
+  html[data-theme="light"] .wt-excavation .wt-icon-badge { color: #92400e; background: #ffedd5; border-color: rgba(154, 52, 18, 0.28); }
+  html[data-theme="light"] .wt-cold .wt-icon-badge { color: #059669; background: #d1fae5; border-color: rgba(5, 150, 105, 0.25); }
+
+  /* Checked highlight (Light Mode) */
+  html[data-theme="light"] .check.wt-hot:has(input:checked) { border-color: #ef4444; background: #fff5f5; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.14); }
+  html[data-theme="light"] .check.wt-height:has(input:checked) { border-color: #0284c7; background: #f0f9ff; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.14); }
+  html[data-theme="light"] .check.wt-crane:has(input:checked) { border-color: #d97706; background: #fffbeb; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.15); }
+  html[data-theme="light"] .check.wt-confined:has(input:checked) { border-color: #7c3aed; background: #f5f3ff; box-shadow: 0 4px 14px rgba(124, 58, 237, 0.14); }
+  html[data-theme="light"] .check.wt-excavation:has(input:checked) { border-color: #b45309; background: #fff7ed; box-shadow: 0 4px 14px rgba(180, 83, 9, 0.15); }
+  html[data-theme="light"] .check.wt-cold:has(input:checked) { border-color: #059669; background: #ecfdf5; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.14); }
+
+  .check.wt-check:has(input:checked) .wt-icon-badge {
+    transform: scale(1.06);
+  }
+
   /* --------------------------------------------------------------------------
      BUTTONS (NEON ACCENTS & FROSTED GLASS)
      -------------------------------------------------------------------------- */
@@ -7053,6 +7130,50 @@ const FORM_WORK_TYPES = [
   { key: 'cold', label: 'งานทั่วไป ไม่มีความร้อน (Cold Work)' }
 ];
 
+const WORK_TYPE_ICON_SVGS = {
+  hot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12.2 2.8c.4 2.7-1.4 4.5-2.6 5.9C8 10.5 7 12.1 7 14.3A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5.1c0-2.6-1.4-4.8-2.9-6.4-.3 1.4-1.2 2.2-2.2 2.4.7-1.9.9-4.5.3-7.6z" fill="currentColor" fill-opacity="0.22"/>
+    <path d="M12 19.5a2.3 2.3 0 0 1-2.3-2.3c0-1.4 1.1-2.2 2.3-3.4 1.2 1.2 2.3 2 2.3 3.4a2.3 2.3 0 0 1-2.3 2.3z" fill="currentColor" fill-opacity="0.45"/>
+    <path d="M18.3 5.2l1.4-1.4M19.8 8.6h1.6M4.3 7.6l1.4 1"/>
+  </svg>`,
+  height: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5.5 21L8.5 3M12.5 21l3-18"/>
+    <path d="M7.8 7.5h7M7 12h7M6.3 16.5h7"/>
+    <path d="M19.5 4.8v14.4M17.5 6.8l2-2 2 2M17.5 17.2l2 2 2-2"/>
+  </svg>`,
+  crane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2.8 21h9.6M5.8 21V7M8.8 21V7M5.8 16.5l3-3M5.8 12l3-3"/>
+    <path d="M3 7h18M7.3 3.2L3.5 7M7.3 3.2L19.5 7"/>
+    <path d="M18 7v4.4"/>
+    <path d="M18 11.4a1.5 1.5 0 1 1-1.4 1.9"/>
+    <path d="M18 14.3L15.6 16M18 14.3L20.4 16"/>
+    <rect x="14.6" y="16" width="6.8" height="4.6" rx="1" fill="currentColor" fill-opacity="0.22"/>
+  </svg>`,
+  confined: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2.8 8h5.7V5.6h7V8h5.7"/>
+    <path d="M4.5 8v9.8a3.2 3.2 0 0 0 3.2 3.2h8.6a3.2 3.2 0 0 0 3.2-3.2V8" fill="currentColor" fill-opacity="0.14"/>
+    <circle cx="12" cy="12.2" r="1.6" fill="currentColor"/>
+    <path d="M9.4 18.4c.4-2 1.4-3 2.6-3s2.2 1 2.6 3"/>
+    <path d="M12 2.4v5M10.2 5.7L12 7.5l1.8-1.8"/>
+  </svg>`,
+  excavation: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2.5 13.5h5l1.8 6.5h7.4l1.8-6.5h3V21.2H2.5z" fill="currentColor" fill-opacity="0.16" stroke="none"/>
+    <path d="M2.5 13.5h5l1.8 6.5h7.4l1.8-6.5h3"/>
+    <path d="M3.4 13.5c.8-2 2.9-2 3.7 0" fill="currentColor" fill-opacity="0.22"/>
+    <path d="M13.2 13.8l5.3-9.3M16.9 3.6l3.1 1.8"/>
+    <path d="M11.4 12.9l3.5 2-1.4 2.5a1.9 1.9 0 0 1-2.5.7 1.9 1.9 0 0 1-.8-2.4l1.2-2.8z" fill="currentColor" fill-opacity="0.4"/>
+  </svg>`,
+  cold: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-4.6 4.6a1.8 1.8 0 0 0 2.6 2.6l4.6-4.6a4.5 4.5 0 0 0 5.9-5.9l-2.4 2.4-2.6-2.6 2.4-2.4z" fill="currentColor" fill-opacity="0.2"/>
+  </svg>`
+};
+
+function getWorkTypeIconHtml(key) {
+  const k = String(key || '').trim().toLowerCase();
+  const svg = WORK_TYPE_ICON_SVGS[k] || WORK_TYPE_ICON_SVGS.cold;
+  return `<span class="wt-icon-badge" aria-hidden="true">${svg}</span>`;
+}
+
 let workersList = [
   { name: '', date: '', score: '' }
 ];
@@ -7270,9 +7391,10 @@ function renderInitialUI() {
   const typesContainer = $('types');
   if (typesContainer && B.workTypes) {
     typesContainer.innerHTML = B.workTypes.map(t =>
-      `<label class="check">
-        <input type="checkbox" name="wt" value="${t.key}" onchange="onTab1WorkTypeChange(this)">
-        <span>${esc(t.label)}</span>
+      `<label class="check wt-check wt-${esc(t.key)}">
+        <input type="checkbox" name="wt" value="${esc(t.key)}" onchange="onTab1WorkTypeChange(this)">
+        ${getWorkTypeIconHtml(t.key)}
+        <span class="wt-label-text">${esc(t.label)}</span>
       </label>`).join('');
   }
 
@@ -8435,9 +8557,10 @@ function renderFormWorkTypes() {
   const container = $('formWorkTypesContainer');
   if (!container) return;
   container.innerHTML = FORM_WORK_TYPES.map(t =>
-    `<label class="check">
-      <input type="checkbox" name="form_wt" value="${t.key}" data-label="${esc(t.label)}" onchange="onFormWorkTypeChange(this)">
-      <span>${esc(t.label)}</span>
+    `<label class="check wt-check wt-${esc(t.key)}">
+      <input type="checkbox" name="form_wt" value="${esc(t.key)}" data-label="${esc(t.label)}" onchange="onFormWorkTypeChange(this)">
+      ${getWorkTypeIconHtml(t.key)}
+      <span class="wt-label-text">${esc(t.label)}</span>
     </label>`
   ).join('');
 }
