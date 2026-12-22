@@ -145,6 +145,9 @@
 
         // 1. สร้าง/อัปเดตข้อมูลคำขอใน Firebase ก่อน
         const submitRes = await callRpc('submitRequest', [metaPayload]);
+        if (submitRes && submitRes.duplicateBlocked) {
+          return submitRes;
+        }
         const ref = submitRes.ref;
 
         // 2. อัปโหลดไฟล์ทีละไฟล์เข้าโฟลเดอร์ Google Drive เดิม

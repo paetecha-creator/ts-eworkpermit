@@ -922,6 +922,59 @@
     transform: scale(1.06);
   }
 
+  /* Duplicate Request Blocked Modal Card */
+  .dup-block-card {
+    margin: 12px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    text-align: left;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .dup-block-ref {
+    display: inline-block;
+    font-weight: 800;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.22);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    padding: 1px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+  }
+
+  .dup-block-guide {
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    color: #e0f2fe;
+    text-align: left;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  html[data-theme="light"] .dup-block-card {
+    background: #fef2f2;
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #1e293b;
+  }
+
+  html[data-theme="light"] .dup-block-ref {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: rgba(220, 38, 38, 0.35);
+  }
+
+  html[data-theme="light"] .dup-block-guide {
+    background: #f0f9ff;
+    border-color: rgba(2, 132, 199, 0.35);
+    color: #0c4a6e;
+  }
+
   /* --------------------------------------------------------------------------
      BUTTONS (NEON ACCENTS & FROSTED GLASS)
      -------------------------------------------------------------------------- */
@@ -9241,6 +9294,19 @@ function submit() {
 
   google.script.run
     .withSuccessHandler(r => {
+      if (r && r.duplicateBlocked) {
+        isSubmitRequestInFlight = false;
+        pendingSubmissionToken = '';
+        stopWaitCountdown('submitRequest');
+        b.disabled = false;
+        b.textContent = isEdit ? '💾 บันทึกและส่งข้อมูล (' + editRef + ')' : 'ส่งคำขออนุญาตเข้าทำงาน';
+        const dupRef = r.existingRef || '-';
+        const dupDate = r.existingDateRange || '';
+        err(`⛔ พบคำขอเข้าทำงานซ้ำในระบบแล้ว (เลขที่คำขอ ${dupRef}${dupDate ? ' วันที่ ' + dupDate : ''}) — หากต้องการเพิ่มเติม/แก้ไขข้อมูลหรือเอกสาร กรุณาไปที่เมนู "สถานะคำขอ" แล้วแก้ไขข้อมูลที่เลขที่คำขอที่เคยส่งไว้ก่อนหน้า`);
+        showDuplicateRequestBlockedModal(r);
+        return;
+      }
+
       isSubmitRequestInFlight = false;
       pendingSubmissionToken = '';
       stopWaitCountdown('submitRequest');
@@ -15209,6 +15275,71 @@ function shareSecurityCardPng(ref) {
 
 /* ----- Custom Alerts & Toast ----- */
 let onModalConfirmCallback = null;
+
+function showDuplicateRequestBlockedModal(info) {
+  const modal = $('appModal');
+  if (!modal) return;
+  const modalBox = document.querySelector('#appModal .modal-box');
+  if (modalBox) modalBox.style.maxWidth = '530px';
+
+  const existingRef = (info && info.existingRef) ? String(info.existingRef).trim() : '-';
+  const existingContractor = (info && info.existingContractor) ? String(info.existingContractor).trim() : '-';
+  const existingDateRange = (info && info.existingDateRange) ? String(info.existingDateRange).trim() : '-';
+  const existingStatus = (info && info.existingStatus) ? String(info.existingStatus).trim() : 'รอตรวจสอบ';
+  const isApprovedAlready = (existingStatus === 'อนุมัติเข้าทำงาน' || existingStatus === 'อนุญาตเข้าทำงาน');
+
+  $('appModalTitle').textContent = 'พบคำขอเข้าทำงานซ้ำในระบบ';
+  $('appModalMsg').innerHTML = `
+    <div style="text-align:left;">
+      <div style="font-size:0.9rem; line-height:1.6;">
+        ระบบตรวจพบว่ามีคำขออนุญาตเข้าทำงานของบริษัทท่านในช่วงวันที่ดังกล่าวส่งไว้ก่อนหน้าแล้ว จึงไม่สามารถส่งคำขอซ้ำได้
+      </div>
+      <div class="dup-block-card">
+        <div><b>🔖 เลขที่คำขอที่เคยส่ง:</b> <span class="dup-block-ref">${esc(existingRef)}</span></div>
+        <div><b>🏢 ผู้รับเหมา:</b> ${esc(existingContractor)}</div>
+        <div><b>📅 วันที่เข้าทำงานเดิม:</b> ${esc(existingDateRange)}</div>
+        <div><b>📌 สถานะปัจจุบัน:</b> <span class="status-badge ${getStatusBadgeClass(existingStatus)}" style="font-size:0.78rem; padding:2px 9px;">${esc(existingStatus)}</span></div>
+      </div>
+      <div class="dup-block-guide">
+        💡 <b>คำแนะนำ:</b> หากต้องการ <b>เพิ่มเติม / แก้ไขข้อมูลหรือเอกสารแนบ</b> กรุณาไปที่เมนู <b>"สถานะคำขอ"</b> แล้วกดแก้ไขข้อมูลที่เลขที่คำขอ <b>${esc(existingRef)}</b> ที่เคยส่งไว้ก่อนหน้า
+        ${isApprovedAlready ? '<div style="margin-top:6px; font-size:0.82rem; opacity:0.9;">* คำขอนี้ได้รับการอนุมัติเข้าทำงานแล้ว ท่านสามารถดูและดาวน์โหลดเอกสารได้ที่เมนู "สถานะคำขอ" หรือหากต้องการเปลี่ยนแปลงข้อมูลกรุณาติดต่อเจ้าหน้าที่ความปลอดภัย (จป.)</div>' : ''}
+      </div>
+    </div>
+  `;
+
+  const iconEl = $('appModalIcon');
+  const wrapper = $('appModalIconWrapper');
+  if (iconEl) iconEl.textContent = '⛔';
+  if (wrapper) {
+    wrapper.style.background = 'rgba(239, 68, 68, 0.16)';
+    wrapper.style.borderColor = 'rgba(239, 68, 68, 0.5)';
+    wrapper.style.boxShadow = '0 0 24px rgba(239, 68, 68, 0.3)';
+  }
+
+  onModalConfirmCallback = () => goToStatusTabForDuplicateRef(existingRef);
+  $('appModalButtons').innerHTML = `
+    <button type="button" class="btn-modal-cancel" onclick="closeAppModal()">ปิดหน้าต่าง</button>
+    <button type="button" class="btn-modal-confirm" onclick="handleAppConfirmOk()">📋 ไปที่เมนู "สถานะคำขอ"</button>
+  `;
+  modal.classList.add('show');
+  modal.style.display = 'flex';
+}
+
+function goToStatusTabForDuplicateRef(refCode) {
+  const cleanRef = String(refCode || '').trim();
+  const searchInput = $('statusReqSearch');
+  if (searchInput && cleanRef && cleanRef !== '-') {
+    searchInput.value = cleanRef;
+  }
+  switchTab('tab-all');
+  if (allRequestsData && typeof applySearchFilter === 'function') {
+    applySearchFilter();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (cleanRef && cleanRef !== '-') {
+    showToast(`📋 เปิดเมนู "สถานะคำขอ" และค้นหาเลขที่คำขอ ${cleanRef} ให้แล้ว`);
+  }
+}
 
 function showAppAlert(title, message, iconType) {
   const modal = $('appModal');
