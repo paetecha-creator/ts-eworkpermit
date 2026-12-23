@@ -975,6 +975,83 @@
     color: #0c4a6e;
   }
 
+  /* Configurable Pending Reminder Time Row inside Notification Card */
+  .notify-time-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.28);
+  }
+
+  .notify-time-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+
+  .notify-time-input {
+    width: auto !important;
+    min-width: 104px;
+    padding: 4px 8px !important;
+    font-size: 0.8rem !important;
+    border-radius: 7px !important;
+    line-height: 1.2 !important;
+  }
+
+  .notify-time-save-btn {
+    padding: 4px 10px !important;
+    font-size: 0.76rem !important;
+    border-radius: 7px !important;
+    font-weight: 700 !important;
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border: 1px solid #38bdf8 !important;
+    cursor: pointer;
+  }
+
+  .notify-time-save-btn:hover {
+    background: #0369a1 !important;
+  }
+
+  html[data-theme="light"] .notify-time-label {
+    color: #334155;
+  }
+
+  /* Highlight pulse on upload box when contractor clicks back to upload files */
+  .upload-box.upload-box-pulse {
+    border-color: #f59e0b !important;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 8px 24px rgba(245, 158, 11, 0.2) !important;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .nofile-warn-box {
+    margin: 10px 0;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fef3c7;
+    text-align: left;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .nofile-req-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  html[data-theme="light"] .nofile-warn-box {
+    background: #fffbeb;
+    border-color: rgba(217, 119, 6, 0.38);
+    color: #78350f;
+  }
+
   /* --------------------------------------------------------------------------
      BUTTONS (NEON ACCENTS & FROSTED GLASS)
      -------------------------------------------------------------------------- */
@@ -5307,12 +5384,12 @@
 
           <!-- ส่วนอัปโหลดไฟล์เอกสาร -->
           <label for="fileInput">📁 อัปโหลดไฟล์เอกสาร</label>
-          <div class="upload-box">
+          <div class="upload-box" id="contractorUploadBox">
             <div style="font-size:1.6rem; margin-bottom:6px;">☁️</div>
             <p style="margin:0 0 6px; font-weight:600; color:#f1f5f9;">เลือกไฟล์เอกสารที่ต้องการแนบ (PDF, รูปภาพ JPG/PNG, Word, Excel)</p>
             <p style="margin:0 0 12px; font-size:0.82rem; color:var(--muted);">ไฟล์จะถูกจัดเก็บในโฟลเดอร์ Google Drive ของคำขอ (หากชื่อไฟล์ซ้ำกันจะวางทับของเดิมอัตโนมัติ)</p>
             <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" style="display:none;" onchange="handleFileSelect(event)">
-            <button type="button" onclick="$('fileInput').click()">+ เลือกไฟล์เอกสาร...</button>
+            <button type="button" id="btnSelectUploadFiles" onclick="$('fileInput').click()">+ เลือกไฟล์เอกสาร...</button>
             <div id="fileChipsContainer" class="file-chip-container"></div>
           </div>
 
@@ -9223,9 +9300,11 @@ function saveProfileChanges() {
 /* ----- ส่งคำขอ / บันทึกการแก้ไข (ผู้รับเหมา) ----- */
 let isSubmitRequestInFlight = false;
 let pendingSubmissionToken = '';
+let existingDriveFilesCountForEdit = 0;
 
-function submit() {
+function submit(skipNoFileConfirmArg) {
   if (isSubmitRequestInFlight) return;
+  const skipNoFileConfirm = (skipNoFileConfirmArg === true);
   const v = id => $(id).value.trim();
   const editRef = v('editRef');
   const isEdit = !!editRef;
@@ -9279,6 +9358,13 @@ function submit() {
     return err('วันที่สิ้นสุด ("ถึงวันที่") ต้องไม่น้อยกว่าวันที่เข้าปฏิบัติงาน');
   }
   err('');
+
+  // แจ้งเตือนก่อนยืนยันการส่ง หากผู้รับเหมายังไม่ได้อัปโหลดเอกสารใดๆ
+  const hasAnyUploadedDoc = (selectedFilesList && selectedFilesList.length > 0) || (isEdit && existingDriveFilesCountForEdit > 0);
+  if (!skipNoFileConfirm && !hasAnyUploadedDoc) {
+    showNoFilesUploadConfirmModal(() => submit(true), selWT.keys, isEdit);
+    return;
+  }
 
   isSubmitRequestInFlight = true;
   const b = $('submitBtn');
@@ -9386,6 +9472,7 @@ function resetForm() {
   $('err').textContent = '';
   $('reqDocNotice').style.display = 'none';
   selectedFilesList = [];
+  existingDriveFilesCountForEdit = 0;
   renderFileChips();
   $('existingFilesSection').style.display = 'none';
   $('existingFilesList').innerHTML = '';
@@ -9600,6 +9687,7 @@ function getRequestStatusByRef(ref, rowHint) {
 }
 
 function loadExistingFilesForEdit(ref) {
+  existingDriveFilesCountForEdit = 0;
   $('existingFilesSection').style.display = 'none';
   $('existingFilesList').innerHTML = '<div id="existingFilesLoadingText" style="font-size:0.85rem;color:var(--muted)">⏳ กำลังโหลดรายการไฟล์…</div>';
   startWaitCountdown('editFiles', {
@@ -9614,9 +9702,11 @@ function loadExistingFilesForEdit(ref) {
     .withSuccessHandler(res => {
       stopWaitCountdown('editFiles');
       if (!res || !res.files || !res.files.length) {
+        existingDriveFilesCountForEdit = 0;
         $('existingFilesSection').style.display = 'none';
         return;
       }
+      existingDriveFilesCountForEdit = res.files.length;
       $('existingFilesSection').style.display = 'block';
       $('existingFilesList').innerHTML = res.files.map(f => `
         <div class="file-chip" style="margin-bottom:4px;">
@@ -11640,16 +11730,19 @@ function refreshSafetyDashboard(force) {
 
 /* ----- จัดการสวิตช์แจ้งเตือน LINE และแสดงโควต้า LINE OA ----- */
 const LINE_NOTIFY_TOPICS = [
-  { key: 'newOrEditRequest', icon: '📩', title: 'ส่งคำขอใหม่ / แก้ไขคำขอ', desc: 'แจ้งเตือนเมื่อผู้รับเหมายื่นคำขอใหม่หรืออัปเดตข้อมูล' },
+  { key: 'newRequest', icon: '📩', title: 'ส่งคำขอใหม่', desc: 'แจ้งเตือนเมื่อผู้รับเหมายื่นคำขออนุญาตเข้าทำงานใหม่' },
+  { key: 'editRequest', icon: '✏️', title: 'แก้ไขคำขอ', desc: 'แจ้งเตือนเมื่อผู้รับเหมาแก้ไขหรืออัปเดตข้อมูลคำขอเดิม' },
   { key: 'additionalFiles', icon: '📎', title: 'แนบไฟล์เอกสารเพิ่มเติม', desc: 'แจ้งเตือนเมื่อผู้รับเหมาอัปโหลดไฟล์เพิ่มเติม' },
   { key: 'safetyApproved', icon: '✅', title: 'จป. อนุมัติคำขอเข้าทำงาน', desc: 'แจ้งเตือนเมื่อ จป. กดอนุมัติคำขอเข้าทำงาน' },
   { key: 'contractorDownloaded', icon: '📥', title: 'ผู้รับเหมาดาวน์โหลดเอกสาร', desc: 'แจ้งเตือนเมื่อผู้รับเหมาเปิดดู/โหลดเอกสารที่อนุมัติแล้ว' },
-  { key: 'dailyPendingReminder', icon: '⏰', title: 'แจ้งเตือนคำขอค้าง (12:00 น.)', desc: 'เตือนคำขอวันพรุ่งนี้ที่ยังไม่อนุมัติล่วงหน้า 1 วัน' },
+  { key: 'dailyPendingReminder', icon: '⏰', title: 'แจ้งเตือนคำขอค้าง', desc: 'เตือนคำขอวันพรุ่งนี้ที่ยังไม่อนุมัติล่วงหน้า 1 วัน', configurableTime: true },
   { key: 'tomorrowApprovedSummary', icon: '📋', title: 'สรุปคำขอวันพรุ่งนี้แจ้ง รปภ. (16:00 น.)', desc: 'สรุปคำขอที่ได้รับอนุมัติเข้าทำงานวันพรุ่งนี้' }
 ];
 
+let pendingReminderTimeState = '12:00';
 let safetyLineSettingsState = {
-  newOrEditRequest: true,
+  newRequest: true,
+  editRequest: true,
   additionalFiles: true,
   safetyApproved: true,
   contractorDownloaded: true,
@@ -11657,7 +11750,8 @@ let safetyLineSettingsState = {
   tomorrowApprovedSummary: true
 };
 let safetyEmailSettingsState = {
-  newOrEditRequest: true,
+  newRequest: true,
+  editRequest: true,
   additionalFiles: true,
   safetyApproved: true,
   contractorDownloaded: true,
@@ -11733,11 +11827,22 @@ function renderNotifyTopicsGridGeneric(gridEl, summaryEl, stateObj, handlerName)
   if (!gridEl) return;
   gridEl.innerHTML = LINE_NOTIFY_TOPICS.map(t => {
     const isOn = stateObj[t.key] !== false;
+    const displayTitle = t.configurableTime
+      ? `${t.title} (${pendingReminderTimeState || '12:00'} น.)`
+      : t.title;
+    const timePickerHtml = t.configurableTime
+      ? `<div class="notify-time-row" onclick="event.stopPropagation()">
+           <span class="notify-time-label">🕒 เวลาแจ้งเตือน:</span>
+           <input type="time" class="notify-time-input" value="${esc(pendingReminderTimeState || '12:00')}" aria-label="ปรับเวลาแจ้งเตือนคำขอค้าง" onkeydown="if(event.key==='Enter'){event.preventDefault();savePendingReminderTimeAction(this.nextElementSibling);}">
+           <button type="button" class="btn-sm notify-time-save-btn" onclick="savePendingReminderTimeAction(this)">💾 บันทึก</button>
+         </div>`
+      : '';
     return `
       <div class="line-topic-item ${isOn ? 'active' : ''}">
         <div style="min-width:0; flex:1;">
-          <div style="font-size:0.86rem; font-weight:700; color:#f8fafc;">${t.icon} ${esc(t.title)}</div>
+          <div style="font-size:0.86rem; font-weight:700; color:#f8fafc;">${t.icon} ${esc(displayTitle)}</div>
           <div style="font-size:0.76rem; color:#94a3b8; margin-top:2px; line-height:1.35;">${esc(t.desc)}</div>
+          ${timePickerHtml}
         </div>
         <label class="line-switch" title="${isOn ? 'เปิดอยู่ (คลิกเพื่อปิด)' : 'ปิดอยู่ (คลิกเพื่อเปิด)'}">
           <input type="checkbox" ${isOn ? 'checked' : ''} onchange="${handlerName}('${t.key}', this.checked, this)">
@@ -11746,6 +11851,55 @@ function renderNotifyTopicsGridGeneric(gridEl, summaryEl, stateObj, handlerName)
       </div>
     `;
   }).join('');
+}
+
+function savePendingReminderTimeAction(btnEl) {
+  if (!isAdminLoggedIn || !adminLoggedUser) {
+    showToast('❌ เฉพาะบัญชี Admin เท่านั้นที่สามารถปรับเวลาแจ้งเตือนได้', 'error');
+    return;
+  }
+  const rowEl = btnEl ? btnEl.closest('.notify-time-row') : null;
+  const inputEl = rowEl ? rowEl.querySelector('.notify-time-input') : null;
+  const nextTime = inputEl ? String(inputEl.value || '').trim() : '';
+  if (!/^([01]\d|2[0-3]):([0-5]\d)$/.test(nextTime)) {
+    showToast('⚠️ กรุณาระบุเวลาให้ถูกต้อง (รูปแบบ HH:MM เช่น 12:00)', 'warn');
+    if (inputEl) inputEl.focus();
+    return;
+  }
+  const prevTime = pendingReminderTimeState;
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = 'กำลังบันทึก…';
+  }
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = '💾 บันทึก';
+      }
+      if (res && res.success && res.pendingReminderTime) {
+        pendingReminderTimeState = res.pendingReminderTime;
+        renderLineNotifyToggles(safetyLineSettingsState);
+        renderEmailNotifyToggles(safetyEmailSettingsState);
+        showToast(`✓ ปรับเวลาแจ้งเตือนคำขอค้างเป็น ${res.pendingReminderTime} น. เรียบร้อยแล้ว`);
+      } else {
+        pendingReminderTimeState = prevTime;
+        renderLineNotifyToggles(safetyLineSettingsState);
+        renderEmailNotifyToggles(safetyEmailSettingsState);
+        showToast('❌ ' + ((res && res.error) || 'บันทึกเวลาไม่สำเร็จ'), 'error');
+      }
+    })
+    .withFailureHandler(err => {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = '💾 บันทึก';
+      }
+      pendingReminderTimeState = prevTime;
+      renderLineNotifyToggles(safetyLineSettingsState);
+      renderEmailNotifyToggles(safetyEmailSettingsState);
+      showToast('❌ บันทึกเวลาไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+    })
+    .savePendingReminderTime(adminLoggedUser, nextTime);
 }
 
 function renderLineNotifyToggles(settings) {
@@ -11836,6 +11990,7 @@ function loadSafetyLineDashboardData(force) {
         safetyLineDataLoaded = true;
         renderLineQuotaBadge(res.quota);
         if (res.emailQuota) renderEmailQuotaBadge(res.emailQuota);
+        if (res.pendingReminderTime) pendingReminderTimeState = res.pendingReminderTime;
         if (res.isAdmin) {
           if (res.settings) renderLineNotifyToggles(res.settings);
           if (res.emailSettings) renderEmailNotifyToggles(res.emailSettings);
@@ -15275,6 +15430,69 @@ function shareSecurityCardPng(ref) {
 
 /* ----- Custom Alerts & Toast ----- */
 let onModalConfirmCallback = null;
+
+function showNoFilesUploadConfirmModal(onProceedSubmit, selectedWorkTypeKeys, isEditMode) {
+  const modal = $('appModal');
+  if (!modal) {
+    if (typeof onProceedSubmit === 'function') onProceedSubmit();
+    return;
+  }
+  const modalBox = document.querySelector('#appModal .modal-box');
+  if (modalBox) modalBox.style.maxWidth = '520px';
+
+  const keys = Array.isArray(selectedWorkTypeKeys) ? selectedWorkTypeKeys : [];
+  const reqDocs = (B && Array.isArray(B.docs))
+    ? B.docs.filter(d => d.key === 'always' || keys.includes(d.key) || (d.key === 'cold' && !keys.length))
+    : [];
+  const reqDocsHtml = reqDocs.length
+    ? `<div style="margin-top:8px; font-weight:700;">📋 เอกสารที่เกี่ยวข้องกับงานนี้:</div>
+       <ul class="nofile-req-list">${reqDocs.map(d => `<li><b>${esc(d.code)}</b> ${esc(d.name)}</li>`).join('')}</ul>`
+    : '';
+
+  $('appModalTitle').textContent = 'ยังไม่ได้อัปโหลดไฟล์เอกสาร';
+  $('appModalMsg').innerHTML = `
+    <div style="text-align:left;">
+      <div style="font-size:0.9rem; line-height:1.6;">
+        ท่านยังไม่ได้อัปโหลดไฟล์เอกสารแนบใดๆ สำหรับ${isEditMode ? 'การบันทึกคำขอนี้' : 'คำขออนุญาตเข้าทำงานนี้'} กรุณาตรวจสอบและแนบไฟล์เอกสารให้ครบถ้วนเพื่อให้ จป. พิจารณาอนุมัติได้รวดเร็วขึ้น
+      </div>
+      <div class="nofile-warn-box">
+        <div>⚠️ <b>แนะนำให้อัปโหลดเอกสารก่อนส่งคำขอ</b> (หรือสามารถส่งคำขอไว้ก่อน แล้วกลับมาแนบเอกสารเพิ่มเติมภายหลังได้ที่เมนู <b>"สถานะคำขอ"</b>)</div>
+        ${reqDocsHtml}
+      </div>
+    </div>
+  `;
+
+  const iconEl = $('appModalIcon');
+  const wrapper = $('appModalIconWrapper');
+  if (iconEl) iconEl.textContent = '📎';
+  if (wrapper) {
+    wrapper.style.background = 'rgba(245, 158, 11, 0.16)';
+    wrapper.style.borderColor = 'rgba(251, 191, 36, 0.52)';
+    wrapper.style.boxShadow = '0 0 24px rgba(245, 158, 11, 0.3)';
+  }
+
+  onModalConfirmCallback = onProceedSubmit;
+  $('appModalButtons').innerHTML = `
+    <button type="button" class="btn-modal-confirm" style="background:linear-gradient(135deg,#0284c7,#2563eb);" onclick="focusContractorUploadBoxFromModal()">📎 กลับไปเลือกไฟล์เอกสาร</button>
+    <button type="button" class="btn-modal-cancel" onclick="handleAppConfirmOk()">ยืนยันส่งคำขอ (ยังไม่แนบไฟล์)</button>
+  `;
+  modal.classList.add('show');
+  modal.style.display = 'flex';
+}
+
+function focusContractorUploadBoxFromModal() {
+  closeAppModal();
+  const box = $('contractorUploadBox');
+  if (box) {
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    box.classList.add('upload-box-pulse');
+    setTimeout(() => box.classList.remove('upload-box-pulse'), 2400);
+  }
+  const btn = $('btnSelectUploadFiles');
+  if (btn) {
+    setTimeout(() => btn.focus(), 350);
+  }
+}
 
 function showDuplicateRequestBlockedModal(info) {
   const modal = $('appModal');
