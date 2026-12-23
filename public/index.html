@@ -6442,7 +6442,7 @@
           <span class="font-size-indicator" id="fontSizeIndicator" title="ระดับขนาดตัวหนังสือปัจจุบัน">100%</span>
         </div>
         <div id="siteVersionPill" onclick="openChangelogModal()" style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; font-weight:500; color:#64748b; padding:4px 10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s ease;">
-          Latest version : v166_2026-11-18 ↗
+          Latest version : v172_2026-12-23 ↗
         </div>
       </div>
     </div>
@@ -7728,11 +7728,136 @@ function loadStoredSession() {
 
 const SYSTEM_CHANGELOGS = [
   {
+    version: 'v172',
+    date: '2026-12-23',
+    isLatest: true,
+    title: 'เวอร์ชัน v172 (ปัจจุบัน)',
+    badgeColor: '#38bdf8',
+    summary: 'ระบุชื่อเจ้าหน้าที่ความปลอดภัย (จป.) ผู้อนุมัติในการแจ้งเตือนเมื่ออนุมัติคำขอ และอัปเดตระบบรันเลขเวอร์ชันพร้อมประวัติย้อนหลังครบถ้วน',
+    changes: [
+      {
+        icon: '🛡️',
+        title: '1. ระบุชื่อ จป. ผู้อนุมัติในการแจ้งเตือนคำขออนุมัติแล้ว',
+        detail: 'เมื่อ จป. กดอนุมัติคำขอเข้าทำงาน ข้อความแจ้งเตือนทั้งทาง LINE กลุ่ม, อีเมลแจ้งเตือน จป., และอีเมลแจ้งผลผู้รับเหมา จะระบุชื่อเจ้าหน้าที่ความปลอดภัย (จป.) ผู้อนุมัติพร้อมบันทึกประวัติผู้อนุมัติลงฐานข้อมูล'
+      },
+      {
+        icon: '🚀',
+        title: '2. อัปเดตเลขเวอร์ชันและประวัติการปรับปรุงระบบครบทุกรายการ',
+        detail: 'รันหมายเลขเวอร์ชันต่อเนื่องจาก v166 ถึง v172 พร้อมบันทึกประวัติการอัปเดตทั้งหมดบนหน้าประวัติการปรับปรุงพัฒนาระบบ (Version History & Changelog)'
+      }
+    ]
+  },
+  {
+    version: 'v171',
+    date: '2026-12-23',
+    isLatest: false,
+    title: 'เวอร์ชัน v171',
+    badgeColor: '#64748b',
+    summary: 'แยกสวิตช์แจ้งเตือนส่งคำขอใหม่/แก้ไขคำขอ, ปรับเวลาแจ้งเตือนคำขอค้างได้เอง และเพิ่มป๊อบอัพแจ้งเตือนเมื่อยังไม่ได้อัปโหลดเอกสาร',
+    changes: [
+      {
+        icon: '🔔',
+        title: '1. แยกสวิตช์ "ส่งคำขอใหม่" และ "แก้ไขคำขอ" ออกจากกัน',
+        detail: 'ผู้ดูแลระบบสามารถเปิด-ปิดการแจ้งเตือนทั้งทาง LINE และอีเมลแยกกันได้อย่างอิสระระหว่าง "ส่งคำขอใหม่" และ "แก้ไขคำขอ"'
+      },
+      {
+        icon: '⏰',
+        title: '2. ปรับเปลี่ยนเวลาแจ้งเตือนคำขอค้างได้เอง',
+        detail: 'เพิ่มช่องตั้งเวลาแจ้งเตือนคำขอค้าง (ค่าเริ่มต้น 12:00 น.) ในหน้าตั้งค่าการแจ้งเตือน พร้อมบันทึกและซิงก์เวลาแจ้งเตือนทั้ง LINE และอีเมล'
+      },
+      {
+        icon: '📎',
+        title: '3. ป๊อบอัพแจ้งเตือนการอัปโหลดเอกสารก่อนยืนยันส่งคำขอ',
+        detail: 'กรณีผู้รับเหมายังไม่ได้อัปโหลดไฟล์เอกสารใดๆ แล้วกดส่งคำขออนุญาตเข้าทำงาน ระบบจะแสดงป๊อบอัพแจ้งเตือนพร้อมรายการเอกสารที่เกี่ยวข้อง ให้เลือกกลับไปเลือกไฟล์เอกสารหรือยืนยันส่งคำขอต่อได้'
+      }
+    ]
+  },
+  {
+    version: 'v170',
+    date: '2026-12-22',
+    isLatest: false,
+    title: 'เวอร์ชัน v170',
+    badgeColor: '#64748b',
+    summary: 'เพิ่มไอคอนสื่อความหมายบนปุ่มประเภทงาน และเพิ่มระบบตรวจจับ/บล็อคการขออนุญาตเข้าทำงานซ้ำในวันเดียวกัน',
+    changes: [
+      {
+        icon: '🎨',
+        title: '1. เพิ่มไอคอน SVG แยกสีบนปุ่มเลือกประเภทงาน',
+        detail: 'เพิ่มไอคอนที่สื่อความหมายทันทีที่เห็นบนปุ่มเลือกประเภทงานทั้งแท็บ 1 และแท็บ 3 (งานประกายไฟ, งานที่สูง, รถเครน, ที่อับอากาศ, งานขุดเจาะ และงานทั่วไป) พร้อมสีไฮไลต์เมื่อเลือก'
+      },
+      {
+        icon: '⛔',
+        title: '2. ตรวจจับและบล็อคการขออนุมัติเข้าทำงานซ้ำ',
+        detail: 'ป้องกันผู้รับเหมาเดิมส่งคำขอซ้ำในวันที่เดิมหรือช่วงวันที่ทับซ้อนกับคำขอที่ส่งไว้ก่อนหน้า พร้อมแสดงป๊อบอัพแจ้งเลขที่คำขอเดิมและปุ่มลัดไปยังเมนู "สถานะคำขอ" เพื่อแก้ไขข้อมูลหรือแนบเอกสารเพิ่มเติม'
+      }
+    ]
+  },
+  {
+    version: 'v169',
+    date: '2026-12-21',
+    isLatest: false,
+    title: 'เวอร์ชัน v169',
+    badgeColor: '#64748b',
+    summary: 'ให้ จป. และ Admin สามารถแก้ไข/เพิ่ม/ลบ "รายชื่อผู้ปฏิบัติงานที่ผ่านการอบรม" ในหน้าต่างตรวจสอบคำขอได้โดยตรง',
+    changes: [
+      {
+        icon: '🎓',
+        title: '1. แก้ไข/เพิ่ม/ลบ รายชื่อผู้ปฏิบัติงานที่ผ่านการอบรมได้โดย จป.',
+        detail: 'เพิ่มปุ่ม "✏️ แก้ไข/เพิ่มรายชื่อ" ในหน้าต่างตรวจสอบและจัดการคำขอของ จป. รองรับทั้งการแก้ไขรายชื่อเดิม, เพิ่มรายชื่อเอง, ดึงรายชื่อจากผู้ผ่านอบรมในระบบ, ลบรายชื่อ และอัปเดตทันทีกับไฟล์ PDF (F-HSE-075), Excel และหน้า รปภ.'
+      }
+    ]
+  },
+  {
+    version: 'v168',
+    date: '2026-12-18',
+    isLatest: false,
+    title: 'เวอร์ชัน v168',
+    badgeColor: '#64748b',
+    summary: 'ยกเครื่องหน้าตา UI/UX ใหม่ พร้อมโหมดสว่างค่าตั้งต้น, แถบวงกลมรอบโลโก้ขณะรอโหลด, แท็บเมนูลอย 3 มิติ และแบ่งหน้าทุกตารางหลัก',
+    changes: [
+      {
+        icon: '✨',
+        title: '1. ปรับปรุงแถบด้านบน ชื่อเว็บเคลื่อนไหว และโหมดสว่างเป็นค่าตั้งต้น',
+        detail: 'จัดชื่อเว็บให้อยู่บรรทัดเดียวกันพร้อมแอนิเมชันแสงสี, ย้ายเครื่องมือปรับขนาดตัวอักษรไปไว้ด้านล่างข้างเวอร์ชันเว็บ, ปรับโหมดสว่างเป็นค่าตั้งต้น และรวมป้ายแสดงสถานะ จป. ให้เรียบร้อยพร้อมปุ่มไอคอนออกจากระบบ'
+      },
+      {
+        icon: '⏳',
+        title: '2. ปรับตัวโหลดกลางจอเป็นวงกลมรอบโลโก้ และแท็บเมนูหลักแบบนูนลอย',
+        detail: 'เปลี่ยนแถบรอโหลดข้อมูลเป็นวงกลมลดลงตามเวลารอบโลโก้บริษัทกลางจอ พร้อม Skeleton Preloader และยกระดับแท็บเมนูหลักให้โดดเด่นมองเห็นตัวเลขชัดเจน'
+      },
+      {
+        icon: '📄',
+        title: '3. เพิ่มระบบแบ่งหน้า (Pagination) และแคชข้อมูลฝั่งเซิร์ฟเวอร์',
+        detail: 'เพิ่มการแบ่งหน้าให้ตารางที่มีรายการจำนวนมาก (สถานะคำขอ, ผลสอบความปลอดภัย, ตาราง จป., และตาราง Admin) ลดเวลาโหลดและไม่ต้องเลื่อนหน้าจอยาว'
+      }
+    ]
+  },
+  {
+    version: 'v167',
+    date: '2026-12-18',
+    isLatest: false,
+    title: 'เวอร์ชัน v167',
+    badgeColor: '#64748b',
+    summary: 'ย้ายแพลตฟอร์มเว็บขึ้น Vercel + ฐานข้อมูล Firebase Firestore (คงคลังไฟล์ Google Drive เดิม) และแก้ไขการสร้างไฟล์ PDF F-HSE-075',
+    changes: [
+      {
+        icon: '☁️',
+        title: '1. ย้ายระบบขึ้น Vercel + Firebase Firestore พร้อมเชื่อมต่อ Google Drive เดิม',
+        detail: 'ปรับโครงสร้างเว็บแอปทำงานบน Vercel เชื่อมต่อ Firebase Firestore แทน Google Sheets เพื่อความรวดเร็วและเสถียรยิ่งขึ้น โดยยังจัดเก็บไฟล์อัปโหลดไว้ในโฟลเดอร์ Google Drive เดิมครบถ้วน'
+      },
+      {
+        icon: '📑',
+        title: '2. แก้ไขการแปลงไฟล์แม่แบบ .xlsx สำหรับสร้าง PDF (F-HSE-075)',
+        detail: 'รองรับการคัดลอกและแปลงไฟล์แม่แบบ F-HSE-075 (.xlsx) เป็น Google Sheets อัตโนมัติก่อนส่งออก PDF แก้ปัญหา Office file error อย่างสมบูรณ์'
+      }
+    ]
+  },
+  {
     version: 'v166',
     date: '2026-11-18',
-    isLatest: true,
-    title: 'เวอร์ชัน v166 (ปัจจุบัน)',
-    badgeColor: '#38bdf8',
+    isLatest: false,
+    title: 'เวอร์ชัน v166',
+    badgeColor: '#64748b',
     summary: 'เพิ่มข้อกำหนดการแยกเอกสาร F-HSE-013 กรณีทำงาน Hot Work หลายวัน และปรับปรุงข้อความสรุปคำขอวันพรุ่งนี้ใน LINE',
     changes: [
       {
@@ -7915,10 +8040,11 @@ const SYSTEM_CHANGELOGS = [
   }
 ];
 
-let currentSelectedChangelogVer = 'v166';
+let currentSelectedChangelogVer = (SYSTEM_CHANGELOGS[0] && SYSTEM_CHANGELOGS[0].version) || 'v172';
 
 function renderChangelogModal(targetVer) {
-  currentSelectedChangelogVer = targetVer || currentSelectedChangelogVer || 'v166';
+  const latestVer = (SYSTEM_CHANGELOGS[0] && SYSTEM_CHANGELOGS[0].version) || 'v172';
+  currentSelectedChangelogVer = targetVer || currentSelectedChangelogVer || latestVer;
   const tabsContainer = $('changelogVersionTabs');
   const detailsContainer = $('changelogDetailsContainer');
   if (!tabsContainer || !detailsContainer) return;
@@ -7972,7 +8098,8 @@ function openChangelogModal() {
     // ผู้ใช้งานทั่วไป: กดแล้วไม่มีอะไรเกิดขึ้น ไม่ต้องมีป๊อปอัปแจ้งเตือน
     return;
   }
-  renderChangelogModal('v166');
+  const latestVer = (SYSTEM_CHANGELOGS[0] && SYSTEM_CHANGELOGS[0].version) || 'v172';
+  renderChangelogModal(latestVer);
   const m = $('changelogModal');
   if (m) m.style.display = 'flex';
 }
@@ -14452,7 +14579,7 @@ function executeSafetyDecision(targetRef, newStatus, finalNote, dateObj) {
       buttons.forEach(b => b.disabled = false);
       showAppAlert('ไม่สำเร็จ', err.message, 'error');
     })
-    .updateRequestStatus(targetRef, newStatus, finalNote, safetyLoggedUser, dateObj, rowHint);
+    .updateRequestStatus(targetRef, newStatus, finalNote, (safetyLoggedUser || adminLoggedUser), dateObj, rowHint);
 }
 
 function submitSafetyDecision(newStatus) {
