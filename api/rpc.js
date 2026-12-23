@@ -85,6 +85,8 @@ function createHandlers(ctx) {
       notifySvc.saveSafetyNotifyEmails(adminUser, emailsInput),
     saveLineNotificationSettings: (adminUser, newSettings) =>
       notifySvc.saveLineNotificationSettings(adminUser, newSettings),
+    savePendingReminderTime: (adminUser, timeInput) =>
+      notifySvc.savePendingReminderTime(adminUser, timeInput),
     checkAndNotifyPendingWorkPermits: (specificDateStr, isManualTest) =>
       notifySvc.checkAndNotifyPendingWorkPermits(specificDateStr, isManualTest, ctx),
     testPendingRequestsReminder: (targetDateStr) =>
