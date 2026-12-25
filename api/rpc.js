@@ -85,6 +85,12 @@ function createHandlers(ctx) {
       notifySvc.saveSafetyNotifyEmails(adminUser, emailsInput),
     saveLineNotificationSettings: (adminUser, newSettings) =>
       notifySvc.saveLineNotificationSettings(adminUser, newSettings),
+    saveTeamsNotificationSettings: (adminUser, newSettings) =>
+      notifySvc.saveTeamsNotificationSettings(adminUser, newSettings),
+    saveTeamsWebhookUrl: (adminUser, rawWebhookUrl) =>
+      notifySvc.saveTeamsWebhookUrl(adminUser, rawWebhookUrl),
+    testTeamsNotification: (adminUser, overrideWebhookUrl) =>
+      notifySvc.testTeamsNotification(adminUser, overrideWebhookUrl, ctx),
     savePendingReminderTime: (adminUser, timeInput) =>
       notifySvc.savePendingReminderTime(adminUser, timeInput),
     checkAndNotifyPendingWorkPermits: (specificDateStr, isManualTest) =>

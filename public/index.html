@@ -1052,6 +1052,35 @@
     color: #78350f;
   }
 
+  .teams-webhook-box {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(99, 102, 241, 0.32);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .teams-webhook-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #a5b4fc;
+    margin-bottom: 8px;
+  }
+
+  html[data-theme="light"] .teams-webhook-box {
+    background: #eef2ff;
+    border-color: rgba(79, 70, 229, 0.28);
+  }
+
+  html[data-theme="light"] .teams-webhook-title {
+    color: #3730a3;
+  }
+
+  html[data-theme="light"] .teams-webhook-box details,
+  html[data-theme="light"] .teams-webhook-box summary {
+    color: #334155 !important;
+  }
+
   /* --------------------------------------------------------------------------
      BUTTONS (NEON ACCENTS & FROSTED GLASS)
      -------------------------------------------------------------------------- */
@@ -5562,6 +5591,8 @@
               <span id="lineQuotaBadge" class="line-quota-badge">กำลังโหลด…</span>
               <span style="margin-left:8px; font-size:0.9rem; font-weight:700; color:#e2e8f0;">✉️ โควต้าส่งอีเมลวันนี้คงเหลือ:</span>
               <span id="emailQuotaBadge" class="line-quota-badge">กำลังโหลด…</span>
+              <span style="margin-left:8px; font-size:0.9rem; font-weight:700; color:#e2e8f0;">🟣 Microsoft Teams:</span>
+              <span id="teamsStatusBadge" class="line-quota-badge">กำลังโหลด…</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn-sm" onclick="loadSafetyLineDashboardData(true)" style="padding:4px 10px; font-size:0.78rem;" title="อัปเดตยอดโควต้าล่าสุด">↻ อัปเดตโควต้า</button>
@@ -5937,7 +5968,7 @@
           📞 ตั้งค่าข้อมูลติดต่อ (Contact)
         </button>
         <button type="button" class="btn-subnav" id="btnAdminSubNotifications" onclick="switchAdminSubTab('notifications')">
-          🔔 ตั้งค่าแจ้งเตือน LINE / อีเมล
+          🔔 ตั้งค่าแจ้งเตือน LINE / อีเมล / Teams
         </button>
         <button type="button" class="btn-subnav" id="btnAdminSubRequests" onclick="switchAdminSubTab('requests')" style="background:linear-gradient(135deg, rgba(239,68,68,0.2), rgba(249,115,22,0.2)); border-color:rgba(239,68,68,0.45); color:#fca5a5;">
           📑 จัดการ/ลบคำขอ
@@ -6328,6 +6359,48 @@
             <div id="emailNotifyTopicsGrid" class="line-topic-grid"></div>
           </div>
         </div>
+
+        <!-- ตั้งค่าแจ้งเตือน Microsoft Teams (Group Chat) -->
+        <div id="adminTeamsControlCard" class="line-control-card" style="margin-top:18px; border-color:rgba(99,102,241,0.38);">
+          <div class="line-control-bar">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:0.95rem; font-weight:700; color:#e2e8f0;">🟣 ตั้งค่าการแจ้งเตือน Microsoft Teams (Group Chat):</span>
+              <span id="adminTeamsStatusBadge" class="line-quota-badge">กำลังโหลด…</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="teamsNotifySummaryText" style="font-size:0.84rem; color:#cbd5e1; font-weight:600;">กำลังโหลดสวิตช์…</span>
+              <button type="button" class="btn-sm" onclick="setAllTeamsNotifyTopics(true)" style="padding:4px 10px; font-size:0.76rem; background:rgba(16,185,129,0.2); border-color:rgba(52,211,153,0.45); color:#a7f3d0;">✓ เปิดทั้งหมด</button>
+              <button type="button" class="btn-sm" onclick="setAllTeamsNotifyTopics(false)" style="padding:4px 10px; font-size:0.76rem; background:rgba(239,68,68,0.18); border-color:rgba(248,113,113,0.45); color:#fecaca;">✕ ปิดทั้งหมด</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; padding-top:12px; border-top:1px dashed rgba(255,255,255,0.16);">
+            <div class="teams-webhook-box">
+              <div class="teams-webhook-title">
+                🔗 Webhook URL ของ Microsoft Teams Group Chat (Power Automate Workflows)
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <input type="url" id="teamsWebhookUrlInput" placeholder="วาง Webhook URL จาก Microsoft Teams Workflows (https://...)" style="flex:1; min-width:240px;" onkeydown="if(event.key==='Enter'){event.preventDefault();saveTeamsWebhookUrlAction();}">
+                <button type="button" class="btn-sm primary" id="btnSaveTeamsWebhook" onclick="saveTeamsWebhookUrlAction()" style="white-space:nowrap;">💾 บันทึก Webhook URL</button>
+                <button type="button" class="btn-sm" id="btnTestTeamsWebhook" onclick="testTeamsNotificationAction()" style="white-space:nowrap; background:#0284c7; color:#ffffff; border:1px solid #38bdf8; font-weight:700;">🧪 ทดสอบส่งเข้า Teams</button>
+              </div>
+              <details style="font-size:0.8rem; color:#94a3b8; line-height:1.55;">
+                <summary style="cursor:pointer; font-weight:600; color:#818cf8;">📖 วิธีสร้าง Webhook URL สำหรับ Group Chat ใน Microsoft Teams (4 ขั้นตอน)</summary>
+                <ol style="margin:6px 0 2px; padding-left:20px;">
+                  <li>เปิด <b>Microsoft Teams</b> แล้วเข้าไปที่ <b>Group Chat</b> ที่ต้องการรับการแจ้งเตือน</li>
+                  <li>คลิกไอคอน <b>⋯ (More options)</b> มุมขวาบนของห้องแชท &rarr; เลือก <b>Workflows</b> (หรือเปิดแอป <b>Workflows</b> ใน Teams)</li>
+                  <li>เลือกเทมเพลต <b>"Post to a chat when a webhook request is received"</b> &rarr; ตั้งชื่อ (เช่น <code>E-Permit Notify</code>) &rarr; เลือกห้อง Group Chat ที่ต้องการ &rarr; กด <b>Add workflow</b></li>
+                  <li>คัดลอก <b>Webhook URL</b> ที่ได้มาวางในช่องด้านบน แล้วกด <b>💾 บันทึก Webhook URL</b> และลองกด <b>🧪 ทดสอบส่งเข้า Teams</b></li>
+                </ol>
+              </details>
+            </div>
+
+            <div style="font-size:0.84rem; color:#a5b4fc; font-weight:600;">
+              เลือกเปิด-ปิดการแจ้งเตือนเข้ากลุ่ม Microsoft Teams ตามหัวข้อที่ต้องการ (บันทึกทันทีเมื่อกดสลับสวิตช์)
+            </div>
+            <div id="teamsNotifyTopicsGrid" class="line-topic-grid"></div>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -6442,7 +6515,7 @@
           <span class="font-size-indicator" id="fontSizeIndicator" title="ระดับขนาดตัวหนังสือปัจจุบัน">100%</span>
         </div>
         <div id="siteVersionPill" onclick="openChangelogModal()" style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.72rem; font-weight:500; color:#64748b; padding:4px 10px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); transition:all 0.2s ease;">
-          Latest version : v172_2026-12-23 ↗
+          Latest version : v173_2026-12-25 ↗
         </div>
       </div>
     </div>
@@ -7728,11 +7801,31 @@ function loadStoredSession() {
 
 const SYSTEM_CHANGELOGS = [
   {
+    version: 'v173',
+    date: '2026-12-25',
+    isLatest: true,
+    title: 'เวอร์ชัน v173 (ปัจจุบัน)',
+    badgeColor: '#38bdf8',
+    summary: 'เพิ่มช่องทางการแจ้งเตือนเข้า Group Chat ของ Microsoft Teams ครบทุกหัวข้อเช่นเดียวกับ LINE และอีเมล พร้อมตั้งค่าและทดสอบได้จากหน้า Admin',
+    changes: [
+      {
+        icon: '🟣',
+        title: '1. เพิ่มการแจ้งเตือนเข้า Microsoft Teams (Group Chat) ครบทั้ง 7 หัวข้อ',
+        detail: 'รองรับการส่งการ์ดแจ้งเตือน (Adaptive Card) เข้าห้องแชทกลุ่ม Microsoft Teams ผ่าน Workflows Webhook ครบทุกหัวข้อเหมือน LINE และอีเมล ได้แก่ ส่งคำขอใหม่, แก้ไขคำขอ, แนบไฟล์เพิ่มเติม, จป. อนุมัติคำขอ (พร้อมชื่อ จป.), ผู้รับเหมาดาวน์โหลดเอกสาร, แจ้งเตือนคำขอค้างตามเวลาที่ตั้งไว้ และสรุปคำขอวันพรุ่งนี้แจ้ง รปภ.'
+      },
+      {
+        icon: '🔗',
+        title: '2. หน้าตั้งค่า Webhook URL, สวิตช์แยกหัวข้อ และปุ่มทดสอบส่งในเมนู Admin',
+        detail: 'เพิ่มการ์ดตั้งค่า Microsoft Teams ในแท็บ Admin ให้ผู้ดูแลระบบวาง Webhook URL, กดทดสอบส่งข้อความเข้ากลุ่มได้ทันที และเปิด-ปิดสวิตช์แยกตามหัวข้อได้อิสระ พร้อมแสดงสถานะการเชื่อมต่อบนแผงควบคุม จป.'
+      }
+    ]
+  },
+  {
     version: 'v172',
     date: '2026-12-23',
-    isLatest: true,
-    title: 'เวอร์ชัน v172 (ปัจจุบัน)',
-    badgeColor: '#38bdf8',
+    isLatest: false,
+    title: 'เวอร์ชัน v172',
+    badgeColor: '#64748b',
     summary: 'ระบุชื่อเจ้าหน้าที่ความปลอดภัย (จป.) ผู้อนุมัติในการแจ้งเตือนเมื่ออนุมัติคำขอ และอัปเดตระบบรันเลขเวอร์ชันพร้อมประวัติย้อนหลังครบถ้วน',
     changes: [
       {
@@ -11885,6 +11978,16 @@ let safetyEmailSettingsState = {
   dailyPendingReminder: true,
   tomorrowApprovedSummary: true
 };
+let safetyTeamsSettingsState = {
+  newRequest: true,
+  editRequest: true,
+  additionalFiles: true,
+  safetyApproved: true,
+  contractorDownloaded: true,
+  dailyPendingReminder: true,
+  tomorrowApprovedSummary: true
+};
+let safetyTeamsWebhookUrl = '';
 let safetyEmailRecipientsList = [];
 let editingSafetyEmailIdx = -1;
 let safetyLineDataLoaded = false;
@@ -12008,11 +12111,13 @@ function savePendingReminderTimeAction(btnEl) {
         pendingReminderTimeState = res.pendingReminderTime;
         renderLineNotifyToggles(safetyLineSettingsState);
         renderEmailNotifyToggles(safetyEmailSettingsState);
+        renderTeamsNotifyToggles(safetyTeamsSettingsState);
         showToast(`✓ ปรับเวลาแจ้งเตือนคำขอค้างเป็น ${res.pendingReminderTime} น. เรียบร้อยแล้ว`);
       } else {
         pendingReminderTimeState = prevTime;
         renderLineNotifyToggles(safetyLineSettingsState);
         renderEmailNotifyToggles(safetyEmailSettingsState);
+        renderTeamsNotifyToggles(safetyTeamsSettingsState);
         showToast('❌ ' + ((res && res.error) || 'บันทึกเวลาไม่สำเร็จ'), 'error');
       }
     })
@@ -12024,6 +12129,7 @@ function savePendingReminderTimeAction(btnEl) {
       pendingReminderTimeState = prevTime;
       renderLineNotifyToggles(safetyLineSettingsState);
       renderEmailNotifyToggles(safetyEmailSettingsState);
+      renderTeamsNotifyToggles(safetyTeamsSettingsState);
       showToast('❌ บันทึกเวลาไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
     })
     .savePendingReminderTime(adminLoggedUser, nextTime);
@@ -12041,6 +12147,30 @@ function renderEmailNotifyToggles(settings) {
     safetyEmailSettingsState = Object.assign({}, safetyEmailSettingsState, settings);
   }
   renderNotifyTopicsGridGeneric($('emailNotifyTopicsGrid'), $('emailNotifySummaryText'), safetyEmailSettingsState, 'onToggleEmailNotifyTopic');
+}
+
+function renderTeamsNotifyToggles(settings) {
+  if (settings && typeof settings === 'object') {
+    safetyTeamsSettingsState = Object.assign({}, safetyTeamsSettingsState, settings);
+  }
+  renderNotifyTopicsGridGeneric($('teamsNotifyTopicsGrid'), $('teamsNotifySummaryText'), safetyTeamsSettingsState, 'onToggleTeamsNotifyTopic');
+}
+
+function renderTeamsStatusBadge(teamsStatus) {
+  const badges = [$('teamsStatusBadge'), $('adminTeamsStatusBadge')].filter(Boolean);
+  if (!badges.length) return;
+  badges.forEach(badge => {
+    badge.className = 'line-quota-badge';
+    if (teamsStatus && teamsStatus.configured) {
+      badge.classList.add('ok');
+      badge.textContent = '✓ เชื่อมต่อ Group Chat แล้ว';
+      badge.title = teamsStatus.maskedUrl || '';
+    } else {
+      badge.classList.add('warn');
+      badge.textContent = 'ยังไม่ได้ตั้งค่า Webhook';
+      badge.title = 'กรุณาตั้งค่า Webhook URL ของ Microsoft Teams ในหน้า Admin';
+    }
+  });
 }
 
 function renderEmailQuotaBadge(emailQuota) {
@@ -12117,20 +12247,28 @@ function loadSafetyLineDashboardData(force) {
         safetyLineDataLoaded = true;
         renderLineQuotaBadge(res.quota);
         if (res.emailQuota) renderEmailQuotaBadge(res.emailQuota);
+        renderTeamsStatusBadge(res.teamsStatus);
         if (res.pendingReminderTime) pendingReminderTimeState = res.pendingReminderTime;
         if (res.isAdmin) {
           if (res.settings) renderLineNotifyToggles(res.settings);
           if (res.emailSettings) renderEmailNotifyToggles(res.emailSettings);
+          if (res.teamsSettings) renderTeamsNotifyToggles(res.teamsSettings);
+          if (typeof res.teamsWebhookUrl === 'string') {
+            safetyTeamsWebhookUrl = res.teamsWebhookUrl;
+            if ($('teamsWebhookUrlInput')) $('teamsWebhookUrlInput').value = res.teamsWebhookUrl;
+          }
           if (Array.isArray(res.emailRecipients)) renderEmailRecipientsList(res.emailRecipients);
         }
       } else {
         renderLineQuotaBadge({ success: false, error: res && res.error });
         renderEmailQuotaBadge({ success: false });
+        renderTeamsStatusBadge({ configured: false });
       }
     })
     .withFailureHandler(err => {
       renderLineQuotaBadge({ success: false, error: err && err.message });
       renderEmailQuotaBadge({ success: false });
+      renderTeamsStatusBadge({ configured: false });
     })
     .getSafetyLineDashboardData(activeStaffUser);
 }
@@ -12332,6 +12470,137 @@ function setAllLineNotifyTopics(enableAll) {
       showToast('❌ บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
     })
     .saveLineNotificationSettings(adminLoggedUser, nextState);
+}
+
+function onToggleTeamsNotifyTopic(topicKey, isChecked, inputEl) {
+  if (!isAdminLoggedIn || !adminLoggedUser) return;
+  const prevVal = safetyTeamsSettingsState[topicKey];
+  safetyTeamsSettingsState[topicKey] = !!isChecked;
+  renderTeamsNotifyToggles(safetyTeamsSettingsState);
+  if (inputEl) inputEl.disabled = true;
+
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.success && res.settings) {
+        renderTeamsNotifyToggles(res.settings);
+        const topic = LINE_NOTIFY_TOPICS.find(t => t.key === topicKey);
+        showToast(`${isChecked ? '🟣 เปิด' : '🔕 ปิด'}แจ้งเตือน Microsoft Teams "${topic ? topic.title : topicKey}" แล้ว`);
+      } else {
+        safetyTeamsSettingsState[topicKey] = prevVal;
+        renderTeamsNotifyToggles(safetyTeamsSettingsState);
+        showToast('❌ บันทึกไม่สำเร็จ: ' + ((res && res.error) || 'เกิดข้อผิดพลาด'), 'error');
+      }
+    })
+    .withFailureHandler(err => {
+      safetyTeamsSettingsState[topicKey] = prevVal;
+      renderTeamsNotifyToggles(safetyTeamsSettingsState);
+      showToast('❌ บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+    })
+    .saveTeamsNotificationSettings(adminLoggedUser, safetyTeamsSettingsState);
+}
+
+function setAllTeamsNotifyTopics(enableAll) {
+  if (!isAdminLoggedIn || !adminLoggedUser) return;
+  const prevState = Object.assign({}, safetyTeamsSettingsState);
+  const nextState = {};
+  LINE_NOTIFY_TOPICS.forEach(t => { nextState[t.key] = !!enableAll; });
+  renderTeamsNotifyToggles(nextState);
+
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.success && res.settings) {
+        renderTeamsNotifyToggles(res.settings);
+        showToast(enableAll ? '🟣 เปิดการแจ้งเตือน Microsoft Teams ทุกหัวข้อแล้ว' : '🔕 ปิดการแจ้งเตือน Microsoft Teams ทุกหัวข้อแล้ว');
+      } else {
+        renderTeamsNotifyToggles(prevState);
+        showToast('❌ บันทึกไม่สำเร็จ: ' + ((res && res.error) || 'เกิดข้อผิดพลาด'), 'error');
+      }
+    })
+    .withFailureHandler(err => {
+      renderTeamsNotifyToggles(prevState);
+      showToast('❌ บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+    })
+    .saveTeamsNotificationSettings(adminLoggedUser, nextState);
+}
+
+function saveTeamsWebhookUrlAction() {
+  if (!isAdminLoggedIn || !adminLoggedUser) {
+    showToast('❌ เฉพาะบัญชี Admin เท่านั้นที่สามารถตั้งค่า Microsoft Teams ได้', 'error');
+    return;
+  }
+  const input = $('teamsWebhookUrlInput');
+  const btn = $('btnSaveTeamsWebhook');
+  const urlVal = input ? String(input.value || '').trim() : '';
+  if (urlVal && !/^https:\/\//i.test(urlVal)) {
+    showToast('⚠️ Webhook URL ต้องขึ้นต้นด้วย https:// เท่านั้น', 'warn');
+    if (input) input.focus();
+    return;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'กำลังบันทึก…';
+  }
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '💾 บันทึก Webhook URL';
+      }
+      if (res && res.success) {
+        safetyTeamsWebhookUrl = res.webhookUrl || '';
+        renderTeamsStatusBadge(res.teamsStatus);
+        showToast(safetyTeamsWebhookUrl ? '✓ บันทึก Microsoft Teams Webhook URL เรียบร้อยแล้ว' : '✓ ล้างค่า Microsoft Teams Webhook URL แล้ว');
+      } else {
+        showToast('❌ ' + ((res && res.error) || 'บันทึก Webhook URL ไม่สำเร็จ'), 'error');
+      }
+    })
+    .withFailureHandler(err => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '💾 บันทึก Webhook URL';
+      }
+      showToast('❌ บันทึกไม่สำเร็จ: ' + (err && err.message ? err.message : err), 'error');
+    })
+    .saveTeamsWebhookUrl(adminLoggedUser, urlVal);
+}
+
+function testTeamsNotificationAction() {
+  if (!isAdminLoggedIn || !adminLoggedUser) {
+    showToast('❌ เฉพาะบัญชี Admin เท่านั้นที่สามารถทดสอบการส่งได้', 'error');
+    return;
+  }
+  const input = $('teamsWebhookUrlInput');
+  const btn = $('btnTestTeamsWebhook');
+  const urlVal = input ? String(input.value || '').trim() : safetyTeamsWebhookUrl;
+  if (!urlVal) {
+    showToast('⚠️ กรุณากรอก Microsoft Teams Webhook URL ก่อนทดสอบส่ง', 'warn');
+    if (input) input.focus();
+    return;
+  }
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'กำลังส่งทดสอบ…';
+  }
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🧪 ทดสอบส่งเข้า Teams';
+      }
+      if (res && res.success) {
+        showToast('✓ ' + (res.message || 'ส่งข้อความทดสอบเข้า Microsoft Teams เรียบร้อยแล้ว'));
+      } else {
+        showAppAlert('ส่งทดสอบเข้า Teams ไม่สำเร็จ', esc((res && res.error) || 'ไม่สามารถส่งข้อความได้ กรุณาตรวจสอบ Webhook URL'), 'error');
+      }
+    })
+    .withFailureHandler(err => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🧪 ทดสอบส่งเข้า Teams';
+      }
+      showAppAlert('ส่งทดสอบเข้า Teams ไม่สำเร็จ', esc(err && err.message ? err.message : String(err)), 'error');
+    })
+    .testTeamsNotification(adminLoggedUser, urlVal);
 }
 
 /* ----- ตรวจสอบและส่ง LINE แจ้งเตือนคำขอเข้าทำงานวันพรุ่งนี้ที่ยังไม่ได้รับการอนุมัติ (ล่วงหน้า 1 วัน) ----- */
